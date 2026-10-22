@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGL Capital | Bank Account Selection</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Select your bank account on BGL Capital to complete the deposit process. Review Terms and Conditions.">
+  <meta name="keywords" content="BGL Capital, Select bank, Bank Account, DFCC Bank, Sampath Bank, Deposit Terms">
+  
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom Base CSS -->
+  <link href="style.css" rel="stylesheet">
+  
+  <!-- Custom Dashboard CSS -->
+  <link href="dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar Overlay Backdrop for Mobile Menu -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar-wrapper">
+    <!-- Brand/Logo -->
+    <div class="sidebar-brand">
+      <a class="sidebar-logo text-start" href="index.html">
+        <img src="assets/logo.png" alt="BGL Capital Logo" class="sidebar-logo-img">
+        <span class="sidebar-logo-text">CAPITAL</span>
+      </a>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="sidebar-menu">
+      <a href="dashboard.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-grid-fill"></i></span>
+        Dashboard
+      </a>
+      <a href="deposit.html" class="sidebar-nav-link active">
+        <span class="nav-icon-badge badge-green"><i class="bi bi-arrow-up"></i></span>
+        Deposit
+      </a>
+      <a href="#" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-red"><i class="bi bi-arrow-down"></i></span>
+        Withdrawal
+      </a>
+      <a href="#" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-purple"><i class="bi bi-arrow-left-right"></i></span>
+        Transactions
+      </a>
+      <a href="starrewards.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-orange"><i class="bi bi-star-fill"></i></span>
+        Star Rewards
+      </a>
+      <a href="userprofile.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-person-fill"></i></span>
+        User Profile
+      </a>
+      <a href="help.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-question-circle-fill"></i></span>
+        Help
+      </a>
+      
+      <!-- Divider -->
+      <div class="sidebar-menu-divider"></div>
+      
+      <!-- Bottom Section Nav Links -->
+      <a href="tradingplatform.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-briefcase-fill"></i></span>
+        Trading Platform
+      </a>
+      <a href="bankdetails.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-bank"></i></span>
+        Bank Details
+      </a>
+      <a href="trackmyorder.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-radar"></i></span>
+        Track My Order
+      </a>
+    </nav>
+
+    <!-- Sidebar Bottom (Live Chat) -->
+    <div class="sidebar-bottom">
+      <a href="#" class="live-chat-card">
+        <div class="live-chat-info">
+          <span class="live-chat-status-dot"></span>
+          <span class="live-chat-text text-gradient-green">Live Chat</span>
+        </div>
+        <div class="live-chat-badge-arrow">
+          <span class="live-chat-badge">01</span>
+          <i class="bi bi-chevron-right live-chat-arrow"></i>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT PANEL -->
+  <main class="dashboard-panel">
+    
+    <!-- Top Header -->
+    <header class="dash-header fade-up-dash">
+      <div class="dash-header-title">
+        <!-- Hamburger (Mobile Only) -->
+        <button class="hamburger-toggle" id="mobileToggle" aria-label="Open sidebar menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <span class="nav-icon-badge badge-green" style="width: 32px; height: 32px; margin-right: 2px;"><i class="bi bi-arrow-up"></i></span>
+        <h1>Deposit</h1>
+      </div>
+      
+      <div class="dash-header-actions">
+        <!-- Search Button -->
+        <button class="dash-util-btn" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+        <!-- Notifications Button -->
+        <button class="dash-util-btn" aria-label="Notifications" style="position: relative;">
+          <i class="bi bi-bell"></i>
+          <span style="position: absolute; top: 10px; right: 12px; width: 6px; height: 6px; background-color: var(--accent-red); border-radius: 50%;"></span>
+        </button>
+        <!-- Shopping/Gift Bag Button -->
+        <button class="dash-util-btn" aria-label="Bag">
+          <i class="bi bi-bag"></i>
+        </button>
+        
+        <!-- Profile Group -->
+        <div class="dash-profile-group">
+          <div class="dash-profile-avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=120&h=120" alt="User Profile Avatar" class="dash-profile-avatar">
+          </div>
+          <a href="login.html" class="dash-logout-btn">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Title "Select the bank account" -->
+    <h2 class="form-title-custom mb-4 fade-up-dash delay-1">Select the bank account</h2>
+
+    <!-- User Profile Summary Row -->
+    <section class="bank-user-row fade-up-dash delay-1">
+      <div class="bank-user-profile">
+        <div class="bank-user-avatar-wrapper">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=120&h=120" alt="Lahiru Sandeepa Photo" class="bank-user-avatar">
+        </div>
+        <div class="bank-user-info">
+          <h3 class="bank-user-name">Lahiru Sandeepa</h3>
+          <p class="bank-user-id">Account ID : 22345543234</p>
+        </div>
+      </div>
+      
+      <a href="#" class="add-bank-account-btn">
+        <span>Add new bank account</span>
+        <i class="bi bi-plus-circle-fill"></i>
+      </a>
+    </section>
+
+    <!-- Bank Accounts Option Cards Stack -->
+    <section class="bank-accounts-list fade-up-dash delay-2">
+      
+      <!-- Card 1: DFCC Bank (Preselected/Active) -->
+      <div class="bank-card selected" id="cardDFCC">
+        <div class="bank-card-details">
+          <h4 class="bank-card-title">DFCC Bank – Horana – 034</h4>
+          <p class="bank-card-meta">Account Name : Lahiru Sandeepa</p>
+          <p class="bank-card-meta">Account Number : 101001189823</p>
+        </div>
+        <div class="bank-card-checkbox-wrapper">
+          <i class="bi bi-check-lg"></i>
+        </div>
+      </div>
+
+      <!-- Card 2: Sampath Bank -->
+      <div class="bank-card" id="cardSampath">
+        <div class="bank-card-details">
+          <h4 class="bank-card-title">Sampath Bank – Horana – 014</h4>
+          <p class="bank-card-meta">Account Name : Lahiru Sandeepa</p>
+          <p class="bank-card-meta">Account Number : 1991001189823</p>
+        </div>
+        <div class="bank-card-checkbox-wrapper">
+          <i class="bi bi-check-lg"></i>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- View All Link -->
+    <div class="bank-view-all-container fade-up-dash delay-2">
+      <a href="#" class="bank-view-all-link">View all</a>
+    </div>
+
+    <!-- Terms & Conditions Scrollable Box -->
+    <section class="terms-box-wrapper fade-up-dash delay-3">
+      <div class="terms-scroll-box">
+        <h3 class="terms-box-title">Terms & Conditions / කොන්දේසි</h3>
+        <div class="terms-scroll-content">
+          <p class="terms-clause-item">
+            1. Before depositing funds, you must subscribe to our XM ID 62761600 from your XM account as instructed.<br>
+            මුදල් තැන්පත් කිරීමට පෙර, ඔබගේ XM ගිණුමෙන් අපගේ XM ID 62761600 subscribe කිරීම අනිවාර්ය වේ.
+          </p>
+          <p class="terms-clause-item">
+            2. Please send a clear photo of your deposit slip within 30 minutes after making the deposit.<br>
+            මුදල් තැන්පත් කිරීමෙන් පසු පැය බාගයක් ඇතුළත deposit slip එකේ පැහැදිලි ඡායාරූපයක් එවිය යුතුය.
+          </p>
+          <p class="terms-clause-item">
+            3. The submitted slip image must clearly show the date, time, and description/reference details.<br>
+            ඔබ එවන slip එකෙහි දිනය, වේලාව සහ description/reference පැහැදිලිව පෙනිය යුතුය.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form Action Buttons -->
+    <section class="form-actions-custom fade-up-dash delay-3" style="margin-top: 20px;">
+      <a href="deposit1.html" class="btn-form-custom btn-form-back">Back</a>
+      <a href="deposit3.html" class="btn-form-custom btn-form-next" id="btnNext">Next</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dash-footer fade-up-dash delay-4">
+      <p class="dash-footer-copyright">
+        &copy; Copyright 2026 BGL Capital | All Rights Reserved
+      </p>
+      <a href="#" class="dash-footer-link">Terms and Conditions</a>
+    </footer>
+
+  </main>
+
+</body>
+</html>

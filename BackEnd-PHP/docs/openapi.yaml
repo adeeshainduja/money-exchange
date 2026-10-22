@@ -1,0 +1,1348 @@
+openapi: 3.0.3
+info:
+  title: BGL Capital Portal API
+  version: 1.0.0
+  description: |
+    Proposed REST API for the BGL Capital customer portal (replaces the ASP.NET MVC session-based pages).
+    See API_DOCUMENTATION.md for business rules, enums and the legacy route map.
+
+    All times are Sri Lanka Standard Time (UTC+05:30). The customer is always taken from the bearer token.
+
+    Access gates: **Auth** = valid token and not blocked; **Approved** = Auth + registrationStage 4 + customerPosition 2;
+    **Affiliate** = Approved + a referManager row exists.
+servers:
+  - url: https://portal.bglcapitalc.com/api/v1
+tags:
+  - name: Auth
+  - name: KYC
+  - name: Customer
+  - name: Bank accounts
+  - name: Trading platforms
+  - name: Exchange
+  - name: Deposits
+  - name: Withdrawals
+  - name: Orders
+  - name: Dashboard
+  - name: Rewards
+  - name: Affiliate
+  - name: Chat
+security:
+  - bearerAuth: []
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Register a customer (legacy auth/Registration)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RegisterRequest' }
+      responses:
+        '201':
+          description: Created; verification code emailed
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/RegisterResult' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /auth/verify-email:
+    post:
+      tags: [Auth]
+      summary: Verify email with the 6-digit code (legacy auth/Emailconfirmation)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code]
+              properties:
+                email: { type: string, format: email }
+                code: { type: string, example: '483920' }
+      responses:
+        '200': { $ref: '#/components/responses/NextStep' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+  /auth/resend-verification:
+    post:
+      tags: [Auth]
+      summary: Resend the email verification code (legacy auth/ResendCode)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmailOnly' }
+      responses:
+        '200': { $ref: '#/components/responses/Sent' }
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login (legacy auth/Login)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: Tokens and the next step for the client
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/LoginResult' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Exchange a refresh token for a new access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        '200':
+          description: New tokens
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          accessToken: { type: string }
+                          refreshToken: { type: string }
+                          expiresIn: { type: integer, example: 3600 }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: Logout and revoke the refresh token (legacy auth/Logout)
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/forgot-password:
+    post:
+      tags: [Auth]
+      summary: Email a password-reset code (legacy auth/ForgotPassword)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmailOnly' }
+      responses:
+        '200': { $ref: '#/components/responses/Sent' }
+  /auth/forgot-password/resend:
+    post:
+      tags: [Auth]
+      summary: Resend the password-reset code (legacy auth/ResendCodePasswordReset)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmailOnly' }
+      responses:
+        '200': { $ref: '#/components/responses/Sent' }
+  /auth/reset-password:
+    post:
+      tags: [Auth]
+      summary: Set a new password using the emailed code (legacy auth/NewPassword)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, code, newPassword]
+              properties:
+                email: { type: string, format: email }
+                code: { type: string }
+                newPassword: { type: string, format: password }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+  /referrals/{referralId}/click:
+    get:
+      tags: [Auth]
+      summary: Record an affiliate link click (legacy auth/rf)
+      security: []
+      parameters:
+        - name: referralId
+          in: path
+          required: true
+          schema: { type: integer }
+          description: referManager.refermgtID
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+  /kyc/details:
+    get:
+      tags: [KYC]
+      summary: Get saved KYC personal details (legacy auth/KYCProcess GET)
+      responses:
+        '200':
+          description: KYC details
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/KycDetails' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    put:
+      tags: [KYC]
+      summary: Save KYC personal details (legacy auth/KYCProcess POST)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/KycDetails' }
+      responses:
+        '200': { $ref: '#/components/responses/NextStep' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /kyc/documents:
+    post:
+      tags: [KYC]
+      summary: Upload ID front/back (legacy auth/reginformation POST)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [front, back]
+              properties:
+                front: { type: string, format: binary, description: 'ID front (jpg/png/pdf)' }
+                back: { type: string, format: binary, description: 'ID back (jpg/png/pdf)' }
+      responses:
+        '200': { $ref: '#/components/responses/NextStep' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /kyc/status:
+    get:
+      tags: [KYC]
+      summary: Registration / approval status (legacy auth/CheckApproval, Home/pending)
+      responses:
+        '200':
+          description: Status
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          registrationStage: { type: integer, enum: [1, 2, 3, 4] }
+                          customerPosition: { type: integer }
+                          approved: { type: boolean }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /customers/me:
+    get:
+      tags: [Customer]
+      summary: Get my profile (legacy Home/GetCustomerData, Home/Profile)
+      responses:
+        '200':
+          description: Profile
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/Profile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /content/terms:
+    get:
+      tags: [Customer]
+      summary: Terms and conditions (legacy Home/Terms)
+      security: []
+      responses:
+        '200':
+          description: Terms content
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          html: { type: string }
+  /content/login-banner:
+    get:
+      tags: [Dashboard]
+      summary: Login page banner image (legacy auth/Login GET)
+      security: []
+      responses:
+        '200':
+          description: Banner
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          imageUrl: { type: string, format: uri }
+  /customers/me/bank-accounts:
+    get:
+      tags: [Bank accounts]
+      summary: List my bank accounts (legacy Home/Bank, withdrawal/GetCustomerBankData)
+      responses:
+        '200':
+          description: Visible bank accounts
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/BankAccount' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [Bank accounts]
+      summary: Add a bank account (legacy Home/SaveBankData, withdrawal/SaveBankData)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BankAccountInput' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/BankAccount' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /customers/me/bank-accounts/{bankAccountId}:
+    delete:
+      tags: [Bank accounts]
+      summary: Soft-delete a bank account (legacy Home/deletebankdata)
+      parameters:
+        - name: bankAccountId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /trading-platforms:
+    get:
+      tags: [Trading platforms]
+      summary: List active platforms with my account numbers (legacy Home/tradingplatform)
+      responses:
+        '200':
+          description: Platforms
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/TradingPlatform' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /trading-platforms/{platformId}/my-account:
+    put:
+      tags: [Trading platforms]
+      summary: Save my account number for a platform (legacy Home/UpdateTradingPlatformData)
+      parameters:
+        - $ref: '#/components/parameters/PlatformId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [accountName]
+              properties:
+                accountName: { type: string, example: '12345678' }
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /trading-platforms/{platformId}/limits:
+    get:
+      tags: [Trading platforms]
+      summary: Min/max order limits (legacy Deposit|withdrawal/getMinimumLimit)
+      parameters:
+        - $ref: '#/components/parameters/PlatformId'
+        - name: type
+          in: query
+          required: true
+          schema: { type: string, enum: [deposit, withdrawal] }
+      responses:
+        '200':
+          description: Limits
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/Limits' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /exchange/payment-methods:
+    get:
+      tags: [Exchange]
+      summary: Payment methods for a platform (legacy GetPaymentMethod)
+      parameters:
+        - $ref: '#/components/parameters/PlatformIdQuery'
+        - $ref: '#/components/parameters/ExchangeType'
+      responses:
+        '200':
+          description: Methods with their currencies
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/PaymentMethodOption' }
+  /exchange/currencies:
+    get:
+      tags: [Exchange]
+      summary: Currencies for a payment method (legacy GetCurrencyMethod)
+      parameters:
+        - $ref: '#/components/parameters/PlatformIdQuery'
+        - $ref: '#/components/parameters/ExchangeType'
+        - name: paymentMethodId
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Currencies
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            currencyId: { type: integer }
+                            currencyName: { type: string }
+  /exchange/rates:
+    get:
+      tags: [Exchange]
+      summary: Deposit and withdrawal rates (legacy GetCurrencyex)
+      parameters:
+        - $ref: '#/components/parameters/PlatformIdQuery'
+        - $ref: '#/components/parameters/ExchangeType'
+        - name: paymentMethodId
+          in: query
+          required: true
+          schema: { type: integer }
+        - name: currencyId
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Rates
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/Rates' }
+        '422':
+          description: No unique active rate (RATE_NOT_FOUND)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+  /exchange/rates/latest:
+    get:
+      tags: [Exchange]
+      summary: Latest active rate for a currency (legacy withdrawal/GetExchangeRate)
+      parameters:
+        - name: currencyId
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Rate (rate 0 / rateId 0 when none)
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          rate: { type: number }
+                          rateId: { type: integer }
+  /company-bank-accounts:
+    get:
+      tags: [Deposits]
+      summary: Active company bank accounts to pay into (legacy Deposit/DepositMethod)
+      responses:
+        '200':
+          description: Company banks
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/CompanyBank' }
+  /deposits/form-options:
+    get:
+      tags: [Deposits]
+      summary: Everything the deposit form needs (Approved)
+      responses:
+        '200':
+          description: Form options
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          companyBanks:
+                            type: array
+                            items: { $ref: '#/components/schemas/CompanyBank' }
+                          platforms:
+                            type: array
+                            items: { $ref: '#/components/schemas/TradingPlatform' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /deposits:
+    post:
+      tags: [Deposits]
+      summary: Create a deposit order (Approved; legacy Deposit/DepositMethod POST)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [platformId, platformAccountNumber, paymentMethodId, currencyId, payAmount, proof]
+              properties:
+                platformId: { type: integer }
+                platformAccountNumber: { type: string }
+                paymentMethodId: { type: integer }
+                currencyId: { type: integer }
+                payAmount: { type: number, description: 'Amount the customer pays, in the chosen currency (depositAmountcurrency). The credited amount and rates are computed by the server.' }
+                companyBankId: { type: integer, description: 'Required when paymentMethodId is 100 (bank)' }
+                outsideWithdrawalPlatformId: { type: string }
+                proof: { type: string, format: binary, description: 'Payment slip' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/OrderCreated' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /withdrawals/form-options:
+    get:
+      tags: [Withdrawals]
+      summary: Everything the withdrawal form needs (Approved)
+      responses:
+        '200':
+          description: Form options
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          bankAccounts:
+                            type: array
+                            items: { $ref: '#/components/schemas/BankAccount' }
+                          platforms:
+                            type: array
+                            items: { $ref: '#/components/schemas/TradingPlatform' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /withdrawals:
+    post:
+      tags: [Withdrawals]
+      summary: Create a withdrawal order (Approved; legacy withdrawal/Orders POST)
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [platformId, platformAccountNumber, paymentMethodId, currencyId, amount, proof]
+              properties:
+                platformId: { type: integer }
+                platformAccountNumber: { type: string }
+                paymentMethodId: { type: integer }
+                currencyId: { type: integer }
+                amount: { type: number, description: 'Amount withdrawn from the platform (withamountcurr). The payout and rates are computed by the server.' }
+                bankAccountId: { type: integer, description: 'Required when paymentMethodId is 100 (bank)' }
+                outsideDepositPlatformId: { type: string, description: 'Required for non-bank payout methods' }
+                proof: { type: string, format: binary, description: 'Platform withdrawal screenshot' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/OrderCreated' }
+        '400': { $ref: '#/components/responses/ValidationError' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /orders/recent:
+    get:
+      tags: [Orders]
+      summary: Up to 5 recent deposits and 5 withdrawals (legacy Trackmyorder/Index)
+      responses:
+        '200': { $ref: '#/components/responses/OrderList' }
+  /orders:
+    get:
+      tags: [Orders]
+      summary: Order history (legacy Trackmyorder/pastorder)
+      parameters:
+        - name: type
+          in: query
+          schema: { type: string, enum: [deposit, withdrawal, reward] }
+        - name: status
+          in: query
+          schema: { type: integer, enum: [1, 2, 3, 4] }
+        - name: from
+          in: query
+          schema: { type: string, format: date }
+        - name: to
+          in: query
+          schema: { type: string, format: date }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: pageSize
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200': { $ref: '#/components/responses/OrderList' }
+  /orders/ongoing:
+    get:
+      tags: [Orders]
+      summary: Today's orders incl. reward withdrawals (legacy Trackmyorder/GetOngoingOrders)
+      responses:
+        '200': { $ref: '#/components/responses/OrderList' }
+  /orders/deposits/{id}:
+    get:
+      tags: [Orders]
+      summary: Single deposit order (ownership checked)
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { $ref: '#/components/responses/OrderOne' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /orders/withdrawals/{id}:
+    get:
+      tags: [Orders]
+      summary: Single withdrawal order (ownership checked)
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { $ref: '#/components/responses/OrderOne' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /dashboard:
+    get:
+      tags: [Dashboard]
+      summary: Totals and banner images (Approved; legacy Home/Index)
+      responses:
+        '200':
+          description: Dashboard
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          totalDeposited: { type: number, description: 'Sum of completed deposits in platform currency' }
+                          totalWithdrawn: { type: number, description: 'Sum of completed withdrawals in LKR' }
+                          newsImages:
+                            type: object
+                            properties:
+                              xmNews: { type: string, format: uri }
+                              update: { type: string, format: uri }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /rewards/summary:
+    get:
+      tags: [Rewards]
+      summary: My reward balance and redeemable tier (Approved; legacy Star/Index)
+      responses:
+        '200':
+          description: Summary
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/RewardSummary' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /rewards/withdrawals:
+    get:
+      tags: [Rewards]
+      summary: My reward withdrawal history (Approved)
+      responses:
+        '200': { $ref: '#/components/responses/RewardWithdrawalList' }
+  /rewards/withdrawals/xm:
+    post:
+      tags: [Rewards]
+      summary: Redeem rewards to an XM account (Approved; legacy Star/toxmReward)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RedeemXmRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/RewardWithdrawalCreated' }
+        '422': { $ref: '#/components/responses/InsufficientRewards' }
+  /rewards/withdrawals/bonus-xm:
+    post:
+      tags: [Rewards]
+      summary: Redeem bonus-period rewards to XM (orders since 2025-12-20; legacy Star/bonustoxmReward)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RedeemXmRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/RewardWithdrawalCreated' }
+        '422': { $ref: '#/components/responses/InsufficientRewards' }
+  /rewards/withdrawals/bank:
+    post:
+      tags: [Rewards]
+      summary: Redeem rewards to a bank account (Approved; legacy Star/toBankReward)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RedeemBankRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/RewardWithdrawalCreated' }
+        '422': { $ref: '#/components/responses/InsufficientRewards' }
+  /affiliate:
+    get:
+      tags: [Affiliate]
+      summary: Affiliate profile and referral link (legacy affiliate/Index)
+      responses:
+        '200':
+          description: Affiliate profile
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          isAffiliate: { type: boolean }
+                          email: { type: string, format: email }
+                          referralId: { type: integer, nullable: true }
+                          referralLink: { type: string, format: uri, nullable: true }
+    post:
+      tags: [Affiliate]
+      summary: Become an affiliate, idempotent (Approved; legacy affiliate/startaff)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, email]
+              properties:
+                name: { type: string }
+                email: { type: string, format: email }
+      responses:
+        '201': { $ref: '#/components/responses/Ok' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /affiliate/dashboard:
+    get:
+      tags: [Affiliate]
+      summary: Affiliate statistics (Affiliate; legacy affiliate/Dashboard)
+      responses:
+        '200':
+          description: Dashboard
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          linkClicks: { type: integer }
+                          totalReferred: { type: integer }
+                          rewardBalance: { type: number }
+                          redeemableAmount: { type: integer, enum: [0, 5000, 10000] }
+                          bonusBalance: { type: number }
+                          rewardWithdrawals:
+                            type: array
+                            items: { $ref: '#/components/schemas/RewardWithdrawal' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /affiliate/members:
+    get:
+      tags: [Affiliate]
+      summary: Referred members, masked (Affiliate; legacy affiliate/AMembers)
+      responses:
+        '200':
+          description: Members sorted by starRewards desc
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/AffiliateMember' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /affiliate/rewards:
+    get:
+      tags: [Affiliate]
+      summary: Affiliate reward balance (Affiliate; legacy Star/AffiliateRewards)
+      responses:
+        '200':
+          description: Balance
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: object
+                        properties:
+                          affiliateId: { type: integer }
+                          balance: { type: number }
+                          redeemableAmount: { type: integer, enum: [0, 5000, 10000] }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /affiliate/rewards/withdrawals/xm:
+    post:
+      tags: [Affiliate]
+      summary: Redeem affiliate rewards to XM (Affiliate; legacy Star/affiliatexm)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RedeemXmRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/RewardWithdrawalCreated' }
+        '422': { $ref: '#/components/responses/InsufficientRewards' }
+  /affiliate/rewards/withdrawals/bank:
+    post:
+      tags: [Affiliate]
+      summary: Redeem affiliate rewards to bank (Affiliate; legacy Star/affiliatebank)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RedeemBankRequest' }
+      responses:
+        '201': { $ref: '#/components/responses/RewardWithdrawalCreated' }
+        '422': { $ref: '#/components/responses/InsufficientRewards' }
+  /chat/messages:
+    get:
+      tags: [Chat]
+      summary: Group chat messages, newest first (legacy Chats/GetMessages)
+      parameters:
+        - name: offset
+          in: query
+          schema: { type: integer, minimum: 0, default: 0 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 200, default: 50 }
+      responses:
+        '200':
+          description: Messages
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data:
+                        type: array
+                        items: { $ref: '#/components/schemas/ChatMessage' }
+    post:
+      tags: [Chat]
+      summary: Send a group chat message (legacy Chats/SendMessage)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [message]
+              properties:
+                message: { type: string, maxLength: 2000 }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Envelope'
+                  - type: object
+                    properties:
+                      data: { $ref: '#/components/schemas/ChatMessage' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer }
+    PlatformId:
+      name: platformId
+      in: path
+      required: true
+      schema: { type: integer }
+    PlatformIdQuery:
+      name: platformId
+      in: query
+      required: true
+      schema: { type: integer }
+      description: tradePartner.tpartID
+    ExchangeType:
+      name: type
+      in: query
+      required: true
+      schema: { type: integer, enum: [1, 2] }
+      description: 1 = deposit rate, 2 = withdrawal rate
+  responses:
+    Ok:
+      description: Success with no payload
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+    Sent:
+      description: Request accepted (always 200 to avoid revealing whether the email exists)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Envelope' }
+    NextStep:
+      description: Success; client should continue at nextStep
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Envelope'
+              - type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      registrationStage: { type: integer, enum: [1, 2, 3, 4] }
+                      nextStep: { $ref: '#/components/schemas/NextStep' }
+    OrderList:
+      description: Unified order list
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Envelope'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Order' }
+    OrderOne:
+      description: Order
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Envelope'
+              - type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Order' }
+    RewardWithdrawalList:
+      description: Reward withdrawals
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Envelope'
+              - type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/RewardWithdrawal' }
+    RewardWithdrawalCreated:
+      description: Reward withdrawal created (pending approval)
+      content:
+        application/json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Envelope'
+              - type: object
+                properties:
+                  data: { $ref: '#/components/schemas/RewardWithdrawal' }
+    ValidationError:
+      description: VALIDATION_FAILED / INVALID_OTP / CAPTCHA_FAILED / FILE_REQUIRED / LIMIT_EXCEEDED
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Unauthorized:
+      description: Missing/expired token or INVALID_CREDENTIALS
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Forbidden:
+      description: ACCOUNT_BLOCKED / REGISTRATION_INCOMPLETE / NOT_APPROVED / NOT_AFFILIATE
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    NotFound:
+      description: Resource not found or not owned by the caller
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: EMAIL_EXISTS
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    InsufficientRewards:
+      description: INSUFFICIENT_REWARDS, or amount is not an allowed tier
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Envelope:
+      type: object
+      properties:
+        success: { type: boolean, example: true }
+        data: {}
+    Error:
+      type: object
+      properties:
+        success: { type: boolean, example: false }
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              enum: [VALIDATION_FAILED, INVALID_CREDENTIALS, ACCOUNT_BLOCKED, EMAIL_EXISTS, INVALID_OTP, CAPTCHA_FAILED, REGISTRATION_INCOMPLETE, NOT_APPROVED, NOT_AFFILIATE, NOT_FOUND, LIMIT_EXCEEDED, INSUFFICIENT_REWARDS, RATE_NOT_FOUND, FILE_REQUIRED, FILE_TYPE_NOT_ALLOWED, INTERNAL_ERROR]
+            message: { type: string }
+            errorId: { type: string, description: 'Correlation id from ErrorLogger for 500s' }
+            fields:
+              type: object
+              additionalProperties: { type: string }
+    NextStep:
+      type: string
+      enum: [VERIFY_EMAIL, KYC_DETAILS, KYC_DOCUMENTS, AWAIT_APPROVAL, DASHBOARD]
+    OrderStatusCode:
+      type: integer
+      enum: [1, 2, 3, 4]
+      description: 1 Pending Order, 2 BGL agent processing your Order, 3 Completed, 4 Failed
+    RegisterRequest:
+      type: object
+      required: [firstName, email, password, agreeToTerms, captchaToken]
+      properties:
+        firstName: { type: string }
+        email: { type: string, format: email }
+        password: { type: string, format: password }
+        agreeToTerms: { type: boolean }
+        referralId: { type: integer, description: 'referManager.refermgtID from the referral link' }
+        captchaToken: { type: string, description: 'Google reCAPTCHA response' }
+    RegisterResult:
+      type: object
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        expiresIn: { type: integer }
+        customerId: { type: integer }
+        registrationStage: { type: integer, example: 1 }
+        nextStep: { $ref: '#/components/schemas/NextStep' }
+    EmailOnly:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string, format: email }
+    LoginResult:
+      type: object
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        expiresIn: { type: integer, example: 3600 }
+        nextStep: { $ref: '#/components/schemas/NextStep' }
+        customer:
+          type: object
+          properties:
+            customerId: { type: integer }
+            registrationStage: { type: integer }
+            customerPosition: { type: integer }
+            isAffiliate: { type: boolean }
+            isApproved: { type: boolean }
+    KycDetails:
+      type: object
+      required: [firstName, lastName, nic]
+      properties:
+        firstName: { type: string }
+        lastName: { type: string }
+        mobileNumber: { type: integer, format: int64, example: 771234567 }
+        nic: { type: string }
+        country: { type: string }
+        language: { type: string }
+        dateOfBirth: { type: string, format: date }
+        addressNo: { type: string }
+        street: { type: string }
+        cityTown: { type: string }
+        zipCode: { type: string }
+    Profile:
+      type: object
+      properties:
+        customerId: { type: integer }
+        firstName: { type: string }
+        lastName: { type: string }
+        mobileNumber: { type: integer, format: int64 }
+        email: { type: string, format: email }
+        addressNo: { type: string }
+        street: { type: string }
+        cityTown: { type: string }
+        registrationStage: { type: integer }
+        customerPosition: { type: integer }
+        isAffiliate: { type: boolean }
+    BankAccountInput:
+      type: object
+      required: [accountHolderName, bankName, accountNumber]
+      properties:
+        accountHolderName: { type: string }
+        bankName: { type: string }
+        branchName: { type: string }
+        accountNumber: { type: string }
+    BankAccount:
+      allOf:
+        - $ref: '#/components/schemas/BankAccountInput'
+        - type: object
+          properties:
+            bankAccountId: { type: integer }
+    Limits:
+      type: object
+      properties:
+        min: { type: integer, nullable: true }
+        max: { type: integer, nullable: true }
+    TradingPlatform:
+      type: object
+      properties:
+        platformId: { type: integer }
+        name: { type: string, example: XM }
+        image: { type: string }
+        tradePartnerName: { type: string }
+        isDeposit: { type: boolean }
+        isWithdrawal: { type: boolean }
+        deposit: { $ref: '#/components/schemas/Limits' }
+        withdrawal: { $ref: '#/components/schemas/Limits' }
+        myAccount: { type: string, nullable: true }
+    PaymentMethodOption:
+      type: object
+      properties:
+        paymentMethodId: { type: integer, example: 100 }
+        paymentMethodName: { type: string }
+        currencyId: { type: integer, example: 10 }
+        currencyName: { type: string }
+        bglPartnerCode: { type: string, description: 'Deposit variant only' }
+        paymentMethodListId: { type: integer, description: 'Deposit variant only' }
+    Rates:
+      type: object
+      properties:
+        depositRate: { type: number }
+        depositRateId: { type: integer }
+        withdrawalRate: { type: number }
+        withdrawalRateId: { type: integer }
+    CompanyBank:
+      type: object
+      properties:
+        companyBankId: { type: integer }
+        bankName: { type: string }
+        branch: { type: string }
+        accountNumber: { type: string }
+        accountName: { type: string }
+        dailyLimit: { type: number, nullable: true }
+        color: { type: string, example: '#0a3d91' }
+    OrderCreated:
+      type: object
+      properties:
+        depositId: { type: integer, description: 'Present for deposits' }
+        withdrawalId: { type: integer, description: 'Present for withdrawals' }
+        payAmount: { type: number, description: 'Deposits: what the customer pays' }
+        creditAmount: { type: number, description: 'Deposits: amount credited to the platform (server-computed)' }
+        amount: { type: number, description: 'Withdrawals: amount taken from the platform' }
+        payoutAmount: { type: number, description: 'Withdrawals: amount paid out (server-computed)' }
+        status: { $ref: '#/components/schemas/OrderStatusCode' }
+        statusLabel: { type: string, example: Pending Order }
+        orderDate: { type: string, format: date }
+        orderTime: { type: string, example: '14:30:11' }
+    Order:
+      type: object
+      properties:
+        orderId: { type: integer }
+        orderType: { type: string, enum: [Deposit, Withdrawal, Rewards Withdrawal] }
+        orderTypeId: { type: integer, enum: [1, 2], description: '1 deposit, 2 withdrawal / reward withdrawal' }
+        orderDate: { type: string, format: date }
+        orderTime: { type: string, example: '14:30:11' }
+        tradingPlatform: { type: string }
+        platformAccount: { type: string }
+        sendAmount: { type: number }
+        receivedAmount: { type: number }
+        paymentMethod: { type: string, example: 'Commercial Bank[8001234567]' }
+        status: { type: string }
+        statusCode: { type: integer, nullable: true }
+        message: { type: string, nullable: true, description: 'Agent comment from the monitor table' }
+    RewardSummary:
+      type: object
+      properties:
+        depositRewards: { type: number }
+        withdrawalRewards: { type: number }
+        alreadyRedeemed: { type: number }
+        balance: { type: number }
+        redeemableAmount: { type: integer, enum: [0, 5000, 10000] }
+        bonusBalance: { type: number }
+        bonusRedeemableAmount: { type: integer }
+    RedeemXmRequest:
+      type: object
+      required: [xmAccount, amount]
+      properties:
+        xmAccount: { type: string }
+        amount: { type: integer, enum: [5000, 10000] }
+    RedeemBankRequest:
+      type: object
+      required: [bankAccountId, amount]
+      properties:
+        bankAccountId: { type: integer }
+        amount: { type: integer, enum: [5000, 10000] }
+    RewardWithdrawal:
+      type: object
+      properties:
+        id: { type: integer }
+        date: { type: string, format: date }
+        amount: { type: number }
+        amountUSD: { type: number, nullable: true }
+        amountLKR: { type: number, nullable: true, description: 'Bank payouts only' }
+        paidTo: { type: string, enum: [XM Account, Bank Account] }
+        status: { type: string, enum: [Pending, Approved, Rejected] }
+    AffiliateMember:
+      type: object
+      properties:
+        customerId: { type: integer }
+        displayName: { type: string, example: Member-483920 }
+        email: { type: string, example: '****@****.com' }
+        phone: { type: string, example: '********' }
+        registrationStage: { type: string, enum: [Basic Stage, Email Verified, KYP Process, Complete] }
+        starRewards: { type: number }
+    ChatMessage:
+      type: object
+      properties:
+        messageId: { type: integer }
+        groupChatId: { type: integer, example: 1234 }
+        senderId: { type: integer }
+        firstName: { type: string }
+        lastName: { type: string }
+        chatUsername: { type: string, nullable: true }
+        message: { type: string }
+        sentAt: { type: string, format: date-time }
+        isDeleted: { type: boolean }
+        whoIs: { type: integer, nullable: true }
+        pingChat: { type: integer, nullable: true }
+        imageUrl: { type: string, nullable: true }
+        affiliateId: { type: integer, nullable: true }

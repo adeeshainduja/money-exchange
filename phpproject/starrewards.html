@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGL Capital | Star Rewards Loyalty Center</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Unlock exclusive loyalty rewards, cashback benefits, and track your referral points progress on BGL Capital.">
+  <meta name="keywords" content="BGL Capital, Star Rewards, Loyalty Program, Cashback, Referrals, BGL Points">
+  
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom Base CSS -->
+  <link href="style.css" rel="stylesheet">
+  
+  <!-- Custom Dashboard CSS -->
+  <link href="dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar Overlay Backdrop for Mobile Menu -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar-wrapper">
+    <!-- Brand/Logo -->
+    <div class="sidebar-brand">
+      <a class="sidebar-logo text-start" href="index.html">
+        <img src="assets/logo.png" alt="BGL Capital Logo" class="sidebar-logo-img">
+        <span class="sidebar-logo-text">CAPITAL</span>
+      </a>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="sidebar-menu">
+      <a href="dashboard.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-grid-fill"></i></span>
+        Dashboard
+      </a>
+      <a href="deposit.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-green"><i class="bi bi-arrow-up"></i></span>
+        Deposit
+      </a>
+      <a href="#" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-red"><i class="bi bi-arrow-down"></i></span>
+        Withdrawal
+      </a>
+      <a href="#" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-purple"><i class="bi bi-arrow-left-right"></i></span>
+        Transactions
+      </a>
+      <a href="starrewards.html" class="sidebar-nav-link active">
+        <span class="nav-icon-badge badge-orange"><i class="bi bi-star-fill"></i></span>
+        Star Rewards
+      </a>
+      <a href="userprofile.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-person-fill"></i></span>
+        User Profile
+      </a>
+      <a href="help.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-question-circle-fill"></i></span>
+        Help
+      </a>
+      
+      <!-- Divider -->
+      <div class="sidebar-menu-divider"></div>
+      
+      <!-- Bottom Section Nav Links -->
+      <a href="tradingplatform.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-briefcase-fill"></i></span>
+        Trading Platform
+      </a>
+      <a href="bankdetails.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-bank"></i></span>
+        Bank Details
+      </a>
+      <a href="trackmyorder.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-radar"></i></span>
+        Track My Order
+      </a>
+    </nav>
+
+    <!-- Sidebar Bottom (Live Chat) -->
+    <div class="sidebar-bottom">
+      <a href="#" class="live-chat-card">
+        <div class="live-chat-info">
+          <span class="live-chat-status-dot"></span>
+          <span class="live-chat-text text-gradient-green">Live Chat</span>
+        </div>
+        <div class="live-chat-badge-arrow">
+          <span class="live-chat-badge">01</span>
+          <i class="bi bi-chevron-right live-chat-arrow"></i>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT PANEL -->
+  <main class="dashboard-panel">
+    
+    <!-- Top Header -->
+    <header class="dash-header fade-up-dash">
+      <div class="dash-header-title">
+        <!-- Hamburger (Mobile Only) -->
+        <button class="hamburger-toggle" id="mobileToggle" aria-label="Open sidebar menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <span class="nav-icon-badge badge-orange" style="width: 32px; height: 32px; margin-right: 2px;"><i class="bi bi-star-fill"></i></span>
+        <h1>Star Rewards</h1>
+      </div>
+      
+      <div class="dash-header-actions">
+        <!-- Search Button -->
+        <button class="dash-util-btn" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+        <!-- Notifications Button -->
+        <button class="dash-util-btn" aria-label="Notifications" style="position: relative;">
+          <i class="bi bi-bell"></i>
+          <span style="position: absolute; top: 10px; right: 12px; width: 6px; height: 6px; background-color: var(--accent-red); border-radius: 50%;"></span>
+        </button>
+        <!-- Shopping/Gift Bag Button -->
+        <button class="dash-util-btn" aria-label="Bag">
+          <i class="bi bi-bag"></i>
+        </button>
+        
+        <!-- Profile Group -->
+        <div class="dash-profile-group">
+          <div class="dash-profile-avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=120&h=120" alt="User Profile Avatar" class="dash-profile-avatar">
+          </div>
+          <a href="login.html" class="dash-logout-btn">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Subtitle Description -->
+    <section class="fade-up-dash delay-1">
+      <p class="form-subtitle-custom" style="font-size: 1rem; color: rgba(255, 255, 255, 0.7); margin-bottom: 25px;">
+        Earn more lots, climb the levels and unlock exclusive rewards.
+      </p>
+    </section>
+
+    <!-- Star Rewards Summary Row (3 columns grid) -->
+    <div class="rewards-grid-row fade-up-dash delay-1">
+      <!-- Card 1: Balance -->
+      <div class="rewards-card-block">
+        <div class="rewards-top-header">
+          <div class="rewards-badge-round-icon"><i class="bi bi-star-fill"></i></div>
+          <span class="rewards-points-label">Balance</span>
+        </div>
+        <div>
+          <h3 class="rewards-card-title">Star Rewards Balance</h3>
+          <p class="rewards-card-main-val">19,750</p>
+        </div>
+        <p class="rewards-card-desc">You are currently progressing through the Silver membership tier and unlocking enhanced cashback benefits.</p>
+      </div>
+
+      <!-- Card 2: Conversion -->
+      <div class="rewards-card-block">
+        <div class="rewards-top-header">
+          <div class="rewards-badge-round-icon rewards-badge-round-red"><i class="bi bi-star-half"></i></div>
+          <span class="rewards-points-label" style="color: var(--accent-red);">Conversion</span>
+        </div>
+        <div>
+          <h3 class="rewards-card-title">Reward Conversion</h3>
+          <p class="rewards-card-main-val rewards-card-main-val-red">10,000 <span style="font-size: 1.25rem; font-weight: 500; color: rgba(255,255,255,0.45);">BGL Points</span> = 35 <span style="font-size: 1.25rem; font-weight: 500; color: rgba(255,255,255,0.45);">USD</span></p>
+        </div>
+        <p class="rewards-card-desc">Redeem your accumulated Star Rewards as cashback once you reach the minimum redemption requirement.</p>
+        <button class="btn-rewards-card-action" onclick="alert('Redemption request submitted! 10,000 points will be converted to 35 USD.')">Redeem now</button>
+      </div>
+
+      <!-- Card 3: Circle Gauge Progress -->
+      <div class="rewards-card-block progress-dial-card">
+        <h3 class="progress-dial-title">My Progress</h3>
+        
+        <div class="dial-svg-wrapper">
+          <svg class="dial-circle-svg" viewBox="0 0 130 130">
+            <circle class="dial-bg-stroke" cx="65" cy="65" r="60"></circle>
+            <circle class="dial-active-stroke" cx="65" cy="65" r="60"></circle>
+          </svg>
+          <div class="dial-percentage-label">75%</div>
+        </div>
+
+        <h4 class="progress-dial-badge-name">Bronze level</h4>
+        <p class="progress-dial-desc-text">You are only 25% away from unlocking Silver Level rewards and premium benefits.</p>
+
+        <div class="progress-dial-stats-row">
+          <!-- Unlock Label -->
+          <div class="dial-stat-item"><i class="bi bi-shield-lock-fill dial-stat-orange"></i> Next unlock silver level</div>
+          <!-- Referral Counter -->
+          <div class="dial-stat-item-badge">12 <i class="bi bi-people-fill"></i></div>
+          <!-- Points Earned -->
+          <div class="dial-stat-item-badge">19,750 <i class="bi bi-star-fill dial-stat-orange"></i></div>
+          <!-- USD Value -->
+          <div class="dial-stat-item-badge">18.09$ <i class="bi bi-cash-stack dial-stat-green"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Referral Share Banner -->
+    <div class="share-referral-card fade-up-dash delay-2">
+      <h3 class="share-referral-title">Share & Earn More Rewards</h3>
+      <p class="share-referral-desc">Invite your friends and clients using your affiliate link and earn additional Star Rewards from their trading activity.</p>
+      
+      <div class="referral-input-wrapper">
+        <input type="text" class="referral-input-field" id="referralUrl" value="https://www.bglcapital.com/join/KW6DYS2H" readonly>
+        <button class="btn-referral-copy" onclick="copyReferralLink()">Share</button>
+      </div>
+    </div>
+
+    <!-- Loyalty Rewards Badges Grid Header -->
+    <div class="loyalty-rewards-header-row fade-up-dash delay-2">
+      <h3 class="loyalty-rewards-title">Loyalty Rewards</h3>
+      <a href="#" class="loyalty-benefits-link" onclick="alert('Displaying complete BGL Capital loyalty levels benefits sheet.')">View all benefits</a>
+    </div>
+
+    <!-- Loyalty Rewards Badges Tiers -->
+    <div class="loyalty-badges-row fade-up-dash delay-2">
+      <!-- Bronze Badge (Active) -->
+      <div class="loyalty-badge-card active">
+        <div class="loyalty-badge-icon-circle"><i class="bi bi-award-fill"></i></div>
+        <h4 class="loyalty-badge-name">Bronze</h4>
+        <p class="loyalty-badge-req-points">Unlock at 10,000 Points</p>
+      </div>
+
+      <!-- Silver Badge -->
+      <div class="loyalty-badge-card">
+        <div class="loyalty-badge-icon-circle"><i class="bi bi-award-fill"></i></div>
+        <h4 class="loyalty-badge-name">Silver</h4>
+        <p class="loyalty-badge-req-points">Unlock at 20,000 Points</p>
+      </div>
+
+      <!-- Gold Badge -->
+      <div class="loyalty-badge-card">
+        <div class="loyalty-badge-icon-circle"><i class="bi bi-award-fill"></i></div>
+        <h4 class="loyalty-badge-name">Gold</h4>
+        <p class="loyalty-badge-req-points">Unlock at 30,000 Points</p>
+      </div>
+
+      <!-- Pro Badge -->
+      <div class="loyalty-badge-card">
+        <div class="loyalty-badge-icon-circle"><i class="bi bi-award-fill"></i></div>
+        <h4 class="loyalty-badge-name">Pro</h4>
+        <p class="loyalty-badge-req-points">Unlock at 50,000 Points</p>
+      </div>
+
+      <!-- VIP Badge -->
+      <div class="loyalty-badge-card">
+        <div class="loyalty-badge-icon-circle"><i class="bi bi-award-fill"></i></div>
+        <h4 class="loyalty-badge-name">VIP</h4>
+        <p class="loyalty-badge-req-points">Unlock at 70,000 Points</p>
+      </div>
+    </div>
+
+    <!-- Bronze benefits banner block -->
+    <div class="loyalty-benefits-banner fade-up-dash delay-3">
+      <div class="benefits-gift-graphics-wrapper">
+        <img src="assets/giftbox.png" alt="Loyalty Benefits Gift Box" class="benefits-gift-img">
+      </div>
+      <div class="benefits-details-group">
+        <h3 class="benefits-banner-title">Bronze level benefits</h3>
+        <ul class="benefits-bullet-list">
+          <li class="benefits-bullet-item">Earn up to $10 cashback rewards on eligible transactions</li>
+          <li class="benefits-bullet-item">Earn Star Rewards through deposits, withdrawals, and referrals</li>
+          <li class="benefits-bullet-item">Access member-only promotional campaigns</li>
+          <li class="benefits-bullet-item">Standard customer support access</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Vouchers History Section -->
+    <section class="fade-up-dash delay-3 mb-4">
+      <h3 class="loyalty-rewards-title mb-3">Access your available and redeemed rewards.</h3>
+      
+      <!-- Filter Tabs -->
+      <div class="track-tabs-row" style="margin-bottom: 20px;">
+        <a class="track-tab" onclick="alert('Filtering Vouchers: Withdraw')">Withdraw</a>
+        <a class="track-tab" onclick="alert('Filtering Vouchers: Transactions')">Transactions</a>
+        <a class="track-tab" onclick="alert('Filtering Vouchers: My clients')">My clients</a>
+        <a class="track-tab" onclick="alert('Filtering Vouchers: Sub clients')">Sub clients</a>
+        <a class="track-tab" onclick="alert('Filtering Vouchers: Redeem History')">Redeem History</a>
+        <a class="track-tab active">Vouchers</a>
+      </div>
+
+      <!-- Table Wrapper -->
+      <div class="track-table-card">
+        <table class="track-table">
+          <thead>
+            <tr>
+              <th>Voucher token</th>
+              <th>Topup Method</th>
+              <th>Platform</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row 1 -->
+            <tr>
+              <td class="track-order-id">BGL-DEP-1023</td>
+              <td>Binance</td>
+              <td>438942985</td>
+              <td>USD 15.00</td>
+              <td><span class="table-badge-claimed">Claimed</span></td>
+              <td>10 May 2026 <span class="track-time-sub">08:24AM</span></td>
+            </tr>
+            <!-- Row 2 -->
+            <tr>
+              <td class="track-order-id">BGL-DEP-1023</td>
+              <td>Bank Transfer</td>
+              <td>438942985</td>
+              <td>USD 15.00</td>
+              <td><span class="table-badge-notclaimed">Not Claimed</span></td>
+              <td>11 May 2026 <span class="track-time-sub">09:32AM</span></td>
+            </tr>
+            <!-- Row 3 -->
+            <tr>
+              <td class="track-order-id">BGL-DEP-1023</td>
+              <td>Binance</td>
+              <td>438942985</td>
+              <td>USD 15.00</td>
+              <td><span class="table-badge-claimed">Claimed</span></td>
+              <td>14 May 2026 <span class="track-time-sub">06:47PM</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Table Footer -->
+        <div class="track-footer-row">
+          <span class="track-showing-text">Showing 1 to 5 of 10 requests</span>
+          <div class="track-pagination">
+            <a class="track-page-btn" aria-label="Previous page"><i class="bi bi-chevron-left"></i></a>
+            <a class="track-page-btn active">01</a>
+            <a class="track-page-btn">02</a>
+            <a class="track-page-btn">03</a>
+            <a class="track-page-btn">04</a>
+            <a class="track-page-btn" aria-label="Next page"><i class="bi bi-chevron-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page Footer -->
+    <footer class="dash-footer fade-up-dash delay-3">
+      <p class="dash-footer-copyright">
+        &copy; Copyright 2026 BGL Capital | All Rights Reserved
+      </p>
+      <a href="#" class="dash-footer-link">Terms and Conditions</a>
+    </footer>
+
+  </main>
+
+  <!-- Bootstrap 5 Bundle with Popper CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Drawer Toggle and Utility Scripts -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Mobile Drawer Toggles
+      const mobileToggle = document.getElementById("mobileToggle");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+      
+      if (mobileToggle && sidebarOverlay) {
+        mobileToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          document.body.classList.toggle("sidebar-open");
+          sidebarOverlay.classList.toggle("show");
+        });
+
+        sidebarOverlay.addEventListener("click", () => {
+          document.body.classList.remove("sidebar-open");
+          sidebarOverlay.classList.remove("show");
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth >= 992) {
+            document.body.classList.remove("sidebar-open");
+            sidebarOverlay.classList.remove("show");
+          }
+        });
+      }
+    });
+
+    function copyReferralLink() {
+      const copyText = document.getElementById("referralUrl");
+      copyText.select();
+      copyText.setSelectionRange(0, 99999); // For mobile devices
+      
+      navigator.clipboard.writeText(copyText.value).then(() => {
+        alert("Referral link copied to clipboard: " + copyText.value);
+      }).catch(err => {
+        alert("Could not copy link automatically. Please select it manually.");
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BGL Capital | Deposit Method</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Enter your deposit method details and account parameters on BGL Capital to calculate and execute funding.">
+  <meta name="keywords" content="BGL Capital, Deposit method, Calculate, LKR, USD, Exchange Rate, XM Account">
+  
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom Base CSS -->
+  <link href="style.css" rel="stylesheet">
+  
+  <!-- Custom Dashboard CSS -->
+  <link href="dashboard.css" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar Overlay Backdrop for Mobile Menu -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar-wrapper">
+    <!-- Brand/Logo -->
+    <div class="sidebar-brand">
+      <a class="sidebar-logo text-start" href="index.html">
+        <img src="assets/logo.png" alt="BGL Capital Logo" class="sidebar-logo-img">
+        <span class="sidebar-logo-text">CAPITAL</span>
+      </a>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="sidebar-menu">
+      <a href="dashboard.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-grid-fill"></i></span>
+        Dashboard
+      </a>
+      <a href="deposit.html" class="sidebar-nav-link active">
+        <span class="nav-icon-badge badge-green"><i class="bi bi-arrow-up"></i></span>
+        Deposit
+      </a>
+      <a href="#" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-red"><i class="bi bi-arrow-down"></i></span>
+        Withdrawal
+      </a>
+      <a href="#" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-purple"><i class="bi bi-arrow-left-right"></i></span>
+        Transactions
+      </a>
+      <a href="starrewards.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-orange"><i class="bi bi-star-fill"></i></span>
+        Star Rewards
+      </a>
+      <a href="userprofile.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-person-fill"></i></span>
+        User Profile
+      </a>
+      <a href="help.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-question-circle-fill"></i></span>
+        Help
+      </a>
+      
+      <!-- Divider -->
+      <div class="sidebar-menu-divider"></div>
+      
+      <!-- Bottom Section Nav Links -->
+      <a href="tradingplatform.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-briefcase-fill"></i></span>
+        Trading Platform
+      </a>
+      <a href="bankdetails.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-bank"></i></span>
+        Bank Details
+      </a>
+      <a href="trackmyorder.html" class="sidebar-nav-link">
+        <span class="nav-icon-badge badge-gray"><i class="bi bi-radar"></i></span>
+        Track My Order
+      </a>
+    </nav>
+
+    <!-- Sidebar Bottom (Live Chat) -->
+    <div class="sidebar-bottom">
+      <a href="#" class="live-chat-card">
+        <div class="live-chat-info">
+          <span class="live-chat-status-dot"></span>
+          <span class="live-chat-text text-gradient-green">Live Chat</span>
+        </div>
+        <div class="live-chat-badge-arrow">
+          <span class="live-chat-badge">01</span>
+          <i class="bi bi-chevron-right live-chat-arrow"></i>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT PANEL -->
+  <main class="dashboard-panel">
+    
+    <!-- Top Header -->
+    <header class="dash-header fade-up-dash">
+      <div class="dash-header-title">
+        <!-- Hamburger (Mobile Only) -->
+        <button class="hamburger-toggle" id="mobileToggle" aria-label="Open sidebar menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <span class="nav-icon-badge badge-green" style="width: 32px; height: 32px; margin-right: 2px;"><i class="bi bi-arrow-up"></i></span>
+        <h1>Deposit</h1>
+      </div>
+      
+      <div class="dash-header-actions">
+        <!-- Search Button -->
+        <button class="dash-util-btn" aria-label="Search">
+          <i class="bi bi-search"></i>
+        </button>
+        <!-- Notifications Button -->
+        <button class="dash-util-btn" aria-label="Notifications" style="position: relative;">
+          <i class="bi bi-bell"></i>
+          <span style="position: absolute; top: 10px; right: 12px; width: 6px; height: 6px; background-color: var(--accent-red); border-radius: 50%;"></span>
+        </button>
+        <!-- Shopping/Gift Bag Button -->
+        <button class="dash-util-btn" aria-label="Bag">
+          <i class="bi bi-bag"></i>
+        </button>
+        
+        <!-- Profile Group -->
+        <div class="dash-profile-group">
+          <div class="dash-profile-avatar-wrapper">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=120&h=120" alt="User Profile Avatar" class="dash-profile-avatar">
+          </div>
+          <a href="login.html" class="dash-logout-btn">Logout</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Form Section -->
+    <section class="fade-up-dash delay-1" style="margin-top: 10px;">
+      <div class="row g-4">
+        
+        <!-- Left Form Column -->
+        <div class="col-lg-7 col-12">
+          <h2 class="form-title-custom">Select the deposit method</h2>
+          
+          <form id="depositMethodForm">
+            <!-- Payment Option Selection -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="paymentOption">Payment Option</label>
+              <select class="form-control-custom" id="paymentOption" required>
+                <option value="" disabled selected>Select payment method</option>
+                <option value="xm_local">XM Local Depositor</option>
+                <option value="bank_transfer">Bank Transfer</option>
+                <option value="crypto">USDT / Crypto</option>
+              </select>
+            </div>
+            
+            <!-- Deposit Currency Selection -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="depositCurrency">Deposit Currency</label>
+              <select class="form-control-custom" id="depositCurrency" required>
+                <option value="" disabled selected>Select deposit currency</option>
+                <option value="lkr">LKR (Sri Lankan Rupee)</option>
+                <option value="usd">USD (US Dollar)</option>
+              </select>
+            </div>
+            
+            <!-- Deposit Amount Input -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="depositAmount">Deposit Amount</label>
+              <div class="input-suffix-wrapper">
+                <input type="text" class="form-control-custom" id="depositAmount" value="150,000" placeholder="0.00" required>
+                <span class="input-suffix">LKR</span>
+              </div>
+            </div>
+            
+            <!-- XM Account Number Input -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="xmAccountNumber">XM Account Number</label>
+              <input type="text" class="form-control-custom" id="xmAccountNumber" placeholder="Account number" required>
+            </div>
+            
+            <!-- Amount Deposit (USD Calculated Output) -->
+            <div class="form-group-custom">
+              <label class="form-label-custom" for="amountDepositCalculated">Amount Deposit</label>
+              <div class="input-suffix-wrapper">
+                <input type="text" class="form-control-custom" id="amountDepositCalculated" value="454.54" readonly>
+                <span class="input-suffix">USD</span>
+              </div>
+            </div>
+            
+            <!-- Form Action Buttons -->
+            <div class="form-actions-custom">
+              <a href="deposit.html" class="btn-form-custom btn-form-back">Back</a>
+              <a href="deposit2.html" class="btn-form-custom btn-form-next">Next</a>
+            </div>
+          </form>
+        </div>
+        
+        <!-- Right Promo/Info Column -->
+        <div class="col-lg-5 col-12">
+          <div class="info-column-wrapper">
+            <!-- XM Branding Graphic Card -->
+            <div class="xm-promo-card">
+              <img src="assets/logo_xm.png" alt="XM Trade Logo" class="xm-promo-logo">
+            </div>
+            
+            <!-- Exchange Rate Card -->
+            <div class="rate-info-card">
+              <h3 class="rate-info-title">
+                Today's buying rate<br>per $1
+              </h3>
+              <p class="rate-info-value">LKR 324.00</p>
+              <p class="rate-info-date">09/05/2026</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dash-footer fade-up-dash delay-2">
+      <p class="dash-footer-copyright">
+        &copy; Copyright 2026 BGL Capital | All Rights Reserved
+      </p>
+      <a href="#" class="dash-footer-link">Terms and Conditions</a>
+    </footer>
+
+  </main>
+
+  <!-- Bootstrap 5 Bundle with Popper CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Interactive JavaScript Drawer Toggle and Live Calculator -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      
+      // Mobile Navigation Slide-Out Drawer Controls
+      const mobileToggle = document.getElementById("mobileToggle");
+      const sidebarOverlay = document.getElementById("sidebarOverlay");
+      
+      if (mobileToggle && sidebarOverlay) {
+        mobileToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          document.body.classList.toggle("sidebar-open");
+          sidebarOverlay.classList.toggle("show");
+        });
+
+        sidebarOverlay.addEventListener("click", () => {
+          document.body.classList.remove("sidebar-open");
+          sidebarOverlay.classList.remove("show");
+        });
+
+        window.addEventListener("resize", () => {
+          if (window.innerWidth >= 992) {
+            document.body.classList.remove("sidebar-open");
+            sidebarOverlay.classList.remove("show");
+          }
+        });
+      }
+
+      // Dropdown Select Color Changes on Selection (handles placeholder coloring)
+      const selectElements = document.querySelectorAll("select.form-control-custom");
+      selectElements.forEach(select => {
+        select.addEventListener("change", () => {
+          if (select.value !== "") {
+            select.style.color = "#ffffff";
+          }
+        });
+      });
+
+      // Simple calculation model to dynamically update USD calculations based on LKR input
+      const rate = 324.00; // Buying rate from card
+      const lkrInput = document.getElementById("depositAmount");
+      const usdOutput = document.getElementById("amountDepositCalculated");
+      
+      if (lkrInput && usdOutput) {
+        lkrInput.addEventListener("input", () => {
+          // Remove commas and extract numbers
+          const numericValue = parseFloat(lkrInput.value.replace(/,/g, ''));
+          
+          if (!isNaN(numericValue) && numericValue > 0) {
+            const usdValue = (numericValue / rate).toFixed(2);
+            usdOutput.value = parseFloat(usdValue).toLocaleString(undefined, {minimumFractionDigits: 2});
+          } else {
+            usdOutput.value = "0.00";
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
