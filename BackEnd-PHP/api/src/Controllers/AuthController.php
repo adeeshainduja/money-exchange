@@ -80,6 +80,7 @@ final class AuthController
             Db::update('regCustomers', [
                 'emailVerificationstatus' => 1,
                 'emailverifiyDate' => Clock::date(),
+                'emailVerifyDate' => Clock::date(),
                 'RegistrationStage' => 2,
             ], 'customerID', $u['customerID']);
             $u['RegistrationStage'] = 2;

@@ -140,7 +140,7 @@ final class RewardService
                 if (!$rate) {
                     throw new ApiException('RATE_NOT_FOUND', 'No USD to LKR rate is configured', 422);
                 }
-                $row += ['customerBankID' => $bankId, 'ExchangeID' => $rate['exchange_rate_id'], 'amountLKR' => $usd * (float) $rate['rate']];
+                $row += ['customerBankID' => $bankId, 'ExchangeID' => $rate['exchange_rate_id'], 'rateID' => $rate['exchange_rate_id'], 'rate' => (float) $rate['rate'], 'amountLKR' => $usd * (float) $rate['rate']];
             } else {
                 $row += ['XMAccount' => $target['xmAccount']];
             }

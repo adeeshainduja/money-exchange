@@ -122,9 +122,9 @@ final class CustomerController
         }
         $existing = Db::val('SELECT TOP 1 custTradeID FROM customerPlatformData WHERE TradingplatformID = ? AND customerID = ?', [$pid, $r->user['customerID']]);
         if ($existing) {
-            Db::update('customerPlatformData', ['PlatformName' => $in['accountName']], 'custTradeID', $existing);
+            Db::update('customerPlatformData', ['PlatformName' => $in['accountName'], 'accountNumber' => $in['accountName']], 'custTradeID', $existing);
         } else {
-            Db::insert('customerPlatformData', ['customerID' => $r->user['customerID'], 'TradingplatformID' => $pid, 'PlatformName' => $in['accountName']]);
+            Db::insert('customerPlatformData', ['customerID' => $r->user['customerID'], 'TradingplatformID' => $pid, 'PlatformName' => $in['accountName'], 'accountNumber' => $in['accountName']]);
         }
         return ['accountName' => $in['accountName']];
     }
