@@ -1,6 +1,15 @@
 <?php
 declare(strict_types=1);
 
+// When using the PHP built-in web server, let it serve existing static files directly
+if (PHP_SAPI === 'cli-server') {
+    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $file = __DIR__ . $path;
+    if ($path !== '/' && is_file($file)) {
+        return false;
+    }
+}
+
 require __DIR__ . '/../src/bootstrap.php';
 
 use Web\Pages\Account;
@@ -79,7 +88,11 @@ if ($base !== '' && str_starts_with($path, $base)) {
     $path = substr($path, strlen($base)) ?: '/';
 }
 $path = '/' . trim($path, '/');
-$key = ($_SERVER['REQUEST_METHOD'] ?? 'GET') . ' ' . $path;
+$method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
+if ($method === 'HEAD') {
+    $method = 'GET';
+}
+$key = $method . ' ' . $path;
 
 if (!isset($routes[$key])) {
     http_response_code(404);

@@ -1,0 +1,243 @@
+Table: regCustomers (Count: 14395) PK: [customerID]
+  - customerID: int NOT NULL IDENTITY
+  - FName: nvarchar(-1) NULL
+  - LName: nvarchar(-1) NULL
+  - MobileNumber: int NULL
+  - NIC: nvarchar(150) NULL
+  - AgreeToTerms: bit NOT NULL
+  - email: nvarchar(150) NULL
+  - country: nvarchar(150) NULL
+  - language: nvarchar(50) NULL
+  - dob: date NULL
+  - addressNo: nvarchar(-1) NULL
+  - Street: nvarchar(-1) NULL
+  - city_town: nvarchar(150) NULL
+  - Zipcode: nvarchar(150) NULL
+  - Password: nvarchar(150) NULL
+  - emailverificationcode: int NULL
+  - emailVerificationstatus: bit NULL
+  - emailverifiyDate: date NULL
+  - verificationComment: nvarchar(-1) NULL
+  - dateofJoin: datetime NULL
+  - DataverificationDataID: int NULL
+  - customerPosition: int NULL
+  - leaderID: int NULL
+  - RefeManagerID: int NULL
+  - RegistrationStage: int NULL
+  - isBlock: bit NULL
+Table: referManager (Count: 90) PK: [refermgtID]
+  - refermgtID: int NOT NULL IDENTITY
+  - Name: nvarchar(-1) NULL
+  - getEmail: nvarchar(150) NULL
+  - customerID: int NULL
+  - pointMgtID: int NULL
+  - AddDate: datetime NULL
+Table: verificationdata (Count: 21384) PK: [verificationID]
+  - verificationID: int NOT NULL IDENTITY
+  - customerID: int NULL
+  - verificationDataType: varchar(50) NULL
+  - fileName: nvarchar(-1) NULL
+  - filePath: nvarchar(-1) NULL
+  - filesize: nvarchar(-1) NULL
+Table: customerbankData (Count: 7032) PK: [custBankID]
+  - custBankID: int NOT NULL IDENTITY
+  - Bankusername: varchar(150) NULL
+  - bankName: varchar(150) NULL
+  - branchName: varchar(150) NULL
+  - accountNumber: varchar(150) NULL
+  - customerID: int NULL
+  - isVisible: int NULL
+Table: customerPlatformData (Count: 1369) PK: [custTradeID]
+  - custTradeID: int NOT NULL IDENTITY
+  - TradingplatformID: int NULL
+  - customerID: int NULL
+  - PlatformName: varchar(150) NULL
+Table: tradePartners (Count: 5) PK: [tpartID]
+  - tpartID: int NOT NULL
+  - tpartName: varchar(50) NULL
+  - tpartImage: varchar(50) NULL
+  - TradePatnerName: nvarchar(150) NULL
+  - isDeposit: bit NOT NULL
+  - isWithdrawal: bit NOT NULL
+  - depoMinLimit: int NULL
+  - depoMaxLimit: int NULL
+  - WithMaxLimit: int NULL
+  - WithMinLimit: int NULL
+  - isActive: bit NOT NULL
+Table: comapnyBank (Count: 13) PK: [comBank]
+  - comBank: int NOT NULL IDENTITY
+  - comBankName: varchar(150) NULL
+  - combankBranch: varchar(50) NULL
+  - comBankAccountNo: varchar(150) NULL
+  - dailyLimit: float NULL
+  - isActive: bit NOT NULL
+  - comapnyID: int NULL
+  - AccountName: varchar(150) NULL
+  - BankColor: varchar(50) NULL
+Table: depositOrder (Count: 51199) PK: [customdepositID]
+  - customdepositID: int NOT NULL IDENTITY
+  - customerID: int NULL
+  - depotradepatnerID: int NULL
+  - depositPaymentOption: int NULL
+  - depositCurrency: int NULL
+  - depositAmountcurrency: float NULL
+  - xmAccountNumber: varchar(-1) NULL
+  - depositAmountLKR: float NULL
+  - BonusAmount: float NULL
+  - depositBankID: int NULL
+  - depsitFile: varchar(-1) NULL
+  - depositCurrencyRate: float NULL
+  - CurrentStatus: varchar(50) NULL
+  - exchangerRateID: int NULL
+  - orderDate: date NULL
+  - orderTime: time NULL
+  - userid: int NULL
+  - outsideWithdrawalplatformID: varchar(-1) NULL
+  - withdrawalRate: float NULL
+  - withdrawalExchangeID: int NULL
+Table: withdrawOrder (Count: 26715) PK: [withdrawalID]
+  - withdrawalID: int NOT NULL IDENTITY
+  - customerID: int NULL
+  - withtradePartnerID: int NULL
+  - withPaymentMethodID: int NOT NULL
+  - currencyID: int NOT NULL
+  - withamountcurr: float NOT NULL
+  - xmaccountNumber: varchar(-1) NOT NULL
+  - withdrawAmountLKR: float NOT NULL
+  - bounus: float NULL
+  - fileupload: varchar(-1) NULL
+  - withdrawalcurrencyRate: float NULL
+  - exchangerRateID: int NULL
+  - bankID: int NULL
+  - orderStatus: int NULL
+  - withorderdate: date NULL
+  - withordertime: time NULL
+  - userid: int NULL
+  - outsidedepsitPlatformiD: varchar(-1) NULL
+  - depositeRate: float NULL
+  - depositRateExchangeID: int NULL
+Table: depositMonitor (Count: 51024) PK: [depositmonitorID]
+  - depositmonitorID: int NOT NULL IDENTITY
+  - userID: int NULL
+  - depositOrderID: int NULL
+  - ActionDateTime: datetime NULL
+  - ActionType: varchar(50) NULL
+  - monthID: int NULL
+  - YearID: int NULL
+  - comment: varchar(-1) NULL
+  - bonus: float NULL
+  - addtime: time NULL
+  - affliaterbonus: float NULL
+  - affliaterID: int NULL
+  - customerid: int NULL
+Table: withdrawMonitor (Count: 26148) PK: [withdrawmonitorID]
+  - withdrawmonitorID: int NOT NULL IDENTITY
+  - userID: int NULL
+  - withdrawOrderID: int NULL
+  - wActionDateTime: datetime NULL
+  - wActionType: varchar(50) NULL
+  - monthID: int NULL
+  - yearID: int NULL
+  - vcomment: varchar(-1) NULL
+  - vbonus: float NULL
+  - addtime: time NULL
+  - waffliaterbonus: float NULL
+  - waffliaterID: int NULL
+  - customerID: int NULL
+Table: StarWIthdrawal (Count: 1177) PK: [startwithid]
+  - startwithid: int NOT NULL IDENTITY
+  - customerID: int NULL
+  - affiliateID: int NULL
+  - withDate: date NULL
+  - withTime: time NULL
+  - withAmount: float NULL
+  - thatDayBalance: float NULL
+  - isApproved: int NULL
+  - status: int NULL
+  - customerBankID: int NULL
+  - XMAccount: varchar(50) NULL
+  - ExchangeID: int NULL
+  - amountDoller: float NULL
+  - amountLKR: float NULL
+  - userid: int NULL
+  - data: int NULL
+  - datatwo: nvarchar(50) NULL
+Table: StarWithdrawalExchange (Count: 2) PK: [starwithexchangeID]
+  - starwithexchangeID: int NOT NULL IDENTITY
+  - starExchangeAmount: int NULL
+  - withdrawalAmountDoller: float NULL
+Table: exchangeRate (Count: 1673) PK: [exchange_rate_id]
+  - exchange_rate_id: int NOT NULL IDENTITY
+  - typeofExchange: int NULL
+  - tradingplatformID: int NULL
+  - PaymentMethod: int NULL
+  - CurrancyID: int NULL
+  - rate: float NOT NULL
+  - validDate: date NOT NULL
+  - validTime: time NULL
+  - isActive: bit NOT NULL
+  - Limitation: int NULL
+Table: CurrancyList (Count: 2) PK: [CurrencyID]
+  - CurrencyID: int NOT NULL IDENTITY
+  - CurrencyName: varchar(50) NULL
+  - PaymentMethID: int NULL
+  - isActive: bit NULL
+Table: PaymentMethodlist (Count: 5) PK: [paymentmothodID]
+  - paymentmothodID: int NOT NULL IDENTITY
+  - PaymentMethodName: varchar(50) NOT NULL
+  - ExchangeType: int NOT NULL
+  - BGLPartnerCode: nvarchar(-1) NULL
+  - isActive: bit NOT NULL
+Table: forgetPassword (Count: 1171) PK: [psID]
+  - psID: int NOT NULL IDENTITY
+  - customerID: int NULL
+  - email: varchar(50) NULL
+  - newEmailcode: varchar(50) NULL
+Table: linkClick (Count: 66729) PK: [linkid]
+  - linkid: int NOT NULL IDENTITY
+  - LinkUrl: nvarchar(-1) NULL
+  - clickCount: int NULL
+  - LeaderID: int NULL
+  - referMgtID: int NULL
+  - customID: int NULL
+  - clickDate: date NULL
+  - clickMonth: int NULL
+  - clickYear: int NULL
+Table: GroupChatMessagelist - NOT FOUND / ERROR: SQLSTATE[42S02]: [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid object name 'GroupChatMessagelist'.
+Table: StarCalculater (Count: 2) PK: [starID]
+  - starID: int NOT NULL IDENTITY
+  - PerDollerBonus: float NULL
+  - PaymentMothod: int NULL
+Table: Comapny (Count: 1) PK: [ComapnyID]
+  - ComapnyID: int NOT NULL
+  - comapnyName: nvarchar(50) NULL
+  - MobileNumber: nvarchar(50) NULL
+  - EmailNumber: nvarchar(50) NULL
+  - image1: nvarchar(-1) NULL
+  - image2: nvarchar(-1) NULL
+Table: userData (Count: 27) PK: [userID]
+  - userID: int NOT NULL IDENTITY
+  - MemberName: varchar(50) NOT NULL
+  - MobileNumber: varchar(50) NULL
+  - EmailAddress: varchar(50) NULL
+  - isActive: int NOT NULL
+  - companyID: int NULL
+Table: systemLogin (Count: 32) PK: [loginID]
+  - loginID: int NOT NULL IDENTITY
+  - userID: int NULL
+  - userName: varchar(50) NOT NULL
+  - password: varchar(50) NOT NULL
+  - isActive: bit NULL
+  - isAdmin: bit NULL
+Table: systemImage (Count: 3) PK: [locationID]
+  - locationID: int NOT NULL IDENTITY
+  - imageName: varchar(50) NULL
+  - Imagefilepath: varchar(-1) NULL
+Table: leaderManager (Count: 0) PK: [leaderMgtID]
+  - leaderMgtID: int NOT NULL IDENTITY
+  - LeaderName: nvarchar(-1) NULL
+  - LeaderEmail: nvarchar(150) NULL
+  - referMgtID: int NULL
+  - customerID: int NULL
+  - PointMgtID: int NULL
+  - AddDate: datetime NULL

@@ -1,0 +1,1966 @@
+{
+    "regCustomers": {
+        "exists": true,
+        "count": 14395,
+        "primary_keys": [
+            "customerID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "FName",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "LName",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "MobileNumber",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "NIC",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "AgreeToTerms",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "email",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "country",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "language",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "dob",
+                "DATA_TYPE": "date",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "addressNo",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "Street",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "city_town",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "Zipcode",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "Password",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "emailverificationcode",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "emailVerificationstatus",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "emailverifiyDate",
+                "DATA_TYPE": "date",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "verificationComment",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "dateofJoin",
+                "DATA_TYPE": "datetime",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "DataverificationDataID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customerPosition",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "leaderID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "RefeManagerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "RegistrationStage",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isBlock",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "referManager": {
+        "exists": true,
+        "count": 90,
+        "primary_keys": [
+            "refermgtID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "refermgtID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "Name",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "getEmail",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "pointMgtID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "AddDate",
+                "DATA_TYPE": "datetime",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "verificationdata": {
+        "exists": true,
+        "count": 21384,
+        "primary_keys": [
+            "verificationID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "verificationID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "verificationDataType",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "fileName",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "filePath",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "filesize",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "customerbankData": {
+        "exists": true,
+        "count": 7032,
+        "primary_keys": [
+            "custBankID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "custBankID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "Bankusername",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "bankName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "branchName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "accountNumber",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isVisible",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "customerPlatformData": {
+        "exists": true,
+        "count": 1369,
+        "primary_keys": [
+            "custTradeID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "custTradeID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "TradingplatformID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "PlatformName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "tradePartners": {
+        "exists": true,
+        "count": 5,
+        "primary_keys": [
+            "tpartID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "tpartID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "tpartName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "tpartImage",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "TradePatnerName",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isDeposit",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isWithdrawal",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depoMinLimit",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depoMaxLimit",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "WithMaxLimit",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "WithMinLimit",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isActive",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "comapnyBank": {
+        "exists": true,
+        "count": 13,
+        "primary_keys": [
+            "comBank"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "comBank",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "comBankName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "combankBranch",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "comBankAccountNo",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "dailyLimit",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isActive",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "comapnyID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "AccountName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "BankColor",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "depositOrder": {
+        "exists": true,
+        "count": 51199,
+        "primary_keys": [
+            "customdepositID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "customdepositID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depotradepatnerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositPaymentOption",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositCurrency",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositAmountcurrency",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "xmAccountNumber",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositAmountLKR",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "BonusAmount",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositBankID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depsitFile",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositCurrencyRate",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "CurrentStatus",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "exchangerRateID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "orderDate",
+                "DATA_TYPE": "date",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "orderTime",
+                "DATA_TYPE": "time",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "userid",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "outsideWithdrawalplatformID",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withdrawalRate",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withdrawalExchangeID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "withdrawOrder": {
+        "exists": true,
+        "count": 26715,
+        "primary_keys": [
+            "withdrawalID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "withdrawalID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withtradePartnerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withPaymentMethodID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "currencyID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withamountcurr",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "xmaccountNumber",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withdrawAmountLKR",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "bounus",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "fileupload",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withdrawalcurrencyRate",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "exchangerRateID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "bankID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "orderStatus",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withorderdate",
+                "DATA_TYPE": "date",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withordertime",
+                "DATA_TYPE": "time",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "userid",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "outsidedepsitPlatformiD",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositeRate",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositRateExchangeID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "depositMonitor": {
+        "exists": true,
+        "count": 51024,
+        "primary_keys": [
+            "depositmonitorID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "depositmonitorID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "userID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "depositOrderID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "ActionDateTime",
+                "DATA_TYPE": "datetime",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "ActionType",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "monthID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "YearID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "comment",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "bonus",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "addtime",
+                "DATA_TYPE": "time",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "affliaterbonus",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "affliaterID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customerid",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "withdrawMonitor": {
+        "exists": true,
+        "count": 26148,
+        "primary_keys": [
+            "withdrawmonitorID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "withdrawmonitorID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "userID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withdrawOrderID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "wActionDateTime",
+                "DATA_TYPE": "datetime",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "wActionType",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "monthID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "yearID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "vcomment",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "vbonus",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "addtime",
+                "DATA_TYPE": "time",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "waffliaterbonus",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "waffliaterID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "StarWIthdrawal": {
+        "exists": true,
+        "count": 1177,
+        "primary_keys": [
+            "startwithid"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "startwithid",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "affiliateID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withDate",
+                "DATA_TYPE": "date",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withTime",
+                "DATA_TYPE": "time",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withAmount",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "thatDayBalance",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isApproved",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "status",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customerBankID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "XMAccount",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "ExchangeID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "amountDoller",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "amountLKR",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "userid",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "data",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "datatwo",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "StarWithdrawalExchange": {
+        "exists": true,
+        "count": 2,
+        "primary_keys": [
+            "starwithexchangeID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "starwithexchangeID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "starExchangeAmount",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "withdrawalAmountDoller",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "exchangeRate": {
+        "exists": true,
+        "count": 1673,
+        "primary_keys": [
+            "exchange_rate_id"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "exchange_rate_id",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "typeofExchange",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "tradingplatformID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "PaymentMethod",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "CurrancyID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "rate",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "validDate",
+                "DATA_TYPE": "date",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "validTime",
+                "DATA_TYPE": "time",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isActive",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "Limitation",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "CurrancyList": {
+        "exists": true,
+        "count": 2,
+        "primary_keys": [
+            "CurrencyID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "CurrencyID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "CurrencyName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "PaymentMethID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isActive",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "PaymentMethodlist": {
+        "exists": true,
+        "count": 5,
+        "primary_keys": [
+            "paymentmothodID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "paymentmothodID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "PaymentMethodName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "ExchangeType",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "BGLPartnerCode",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isActive",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "forgetPassword": {
+        "exists": true,
+        "count": 1171,
+        "primary_keys": [
+            "psID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "psID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "email",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "newEmailcode",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "linkClick": {
+        "exists": true,
+        "count": 66729,
+        "primary_keys": [
+            "linkid"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "linkid",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "LinkUrl",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "clickCount",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "LeaderID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "referMgtID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "clickDate",
+                "DATA_TYPE": "date",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "clickMonth",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "clickYear",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "GroupChatMessagelist": {
+        "exists": false,
+        "error": "SQLSTATE[42S02]: [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid object name 'GroupChatMessagelist'."
+    },
+    "StarCalculater": {
+        "exists": true,
+        "count": 2,
+        "primary_keys": [
+            "starID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "starID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "PerDollerBonus",
+                "DATA_TYPE": "float",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "PaymentMothod",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "Comapny": {
+        "exists": true,
+        "count": 1,
+        "primary_keys": [
+            "ComapnyID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "ComapnyID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "comapnyName",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "MobileNumber",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "EmailNumber",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "image1",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "image2",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "userData": {
+        "exists": true,
+        "count": 27,
+        "primary_keys": [
+            "userID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "userID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "MemberName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "MobileNumber",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "EmailAddress",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isActive",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "companyID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "systemLogin": {
+        "exists": true,
+        "count": 32,
+        "primary_keys": [
+            "loginID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "loginID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "userID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "userName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "password",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isActive",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "isAdmin",
+                "DATA_TYPE": "bit",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "systemImage": {
+        "exists": true,
+        "count": 3,
+        "primary_keys": [
+            "locationID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "locationID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "imageName",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": 50,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "Imagefilepath",
+                "DATA_TYPE": "varchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    },
+    "leaderManager": {
+        "exists": true,
+        "count": 0,
+        "primary_keys": [
+            "leaderMgtID"
+        ],
+        "columns": [
+            {
+                "COLUMN_NAME": "leaderMgtID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "NO",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 1
+            },
+            {
+                "COLUMN_NAME": "LeaderName",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": -1,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "LeaderEmail",
+                "DATA_TYPE": "nvarchar",
+                "CHARACTER_MAXIMUM_LENGTH": 150,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "referMgtID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "customerID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "PointMgtID",
+                "DATA_TYPE": "int",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            },
+            {
+                "COLUMN_NAME": "AddDate",
+                "DATA_TYPE": "datetime",
+                "CHARACTER_MAXIMUM_LENGTH": null,
+                "IS_NULLABLE": "YES",
+                "COLUMN_DEFAULT": null,
+                "IS_IDENTITY": 0
+            }
+        ]
+    }
+}

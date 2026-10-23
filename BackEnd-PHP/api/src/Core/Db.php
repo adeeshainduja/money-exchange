@@ -15,7 +15,7 @@ final class Db
     public static function pdo(): PDO
     {
         if (self::$pdo === null) {
-            $driver = strtolower(Env::get('DB_DRIVER', 'mysql'));
+            $driver = strtolower(Env::get('DB_DRIVER', 'sqlsrv'));
             if ($driver === 'mysql') {
                 $dsn = sprintf(
                     'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
@@ -30,9 +30,12 @@ final class Db
                 ];
                 self::$pdo = new PDO($dsn, Env::get('DB_USER', 'root'), Env::get('DB_PASS', ''), $options);
             } else {
+                $host = Env::get('DB_HOST', 'localhost');
+                $port = Env::get('DB_PORT');
+                $server = ($port !== '' && $port !== null && !str_contains($host, ',')) ? "{$host},{$port}" : $host;
                 $dsn = sprintf(
                     'sqlsrv:Server=%s;Database=%s;Encrypt=%s;TrustServerCertificate=%s',
-                    Env::get('DB_HOST', 'localhost'),
+                    $server,
                     Env::get('DB_NAME', ''),
                     Env::bool('DB_ENCRYPT', true) ? 'yes' : 'no',
                     Env::bool('DB_TRUST_CERT', false) ? 'yes' : 'no'
@@ -52,7 +55,7 @@ final class Db
 
     private static function prep(string $sql): string
     {
-        if (strtolower(Env::get('DB_DRIVER', 'mysql')) === 'mysql') {
+        if (strtolower(Env::get('DB_DRIVER', 'sqlsrv')) === 'mysql') {
             // Rewrite SQL Server pagination OFFSET x ROWS FETCH NEXT y ROWS ONLY -> LIMIT y OFFSET x
             $sql = preg_replace('/OFFSET\s+(\d+)\s+ROWS\s+FETCH\s+NEXT\s+(\d+)\s+ROWS\s+ONLY/i', 'LIMIT $2 OFFSET $1', $sql);
             // Rewrite TOP 1 in subqueries e.g. (SELECT TOP 1 col FROM ...) -> (SELECT col FROM ... LIMIT 1)

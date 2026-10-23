@@ -1,0 +1,421 @@
+{
+    "tradePartners": [
+        {
+            "tpartID": 1,
+            "tpartName": "XM Trade",
+            "tpartImage": "2.png",
+            "TradePatnerName": "XM ID - 62761600",
+            "isDeposit": 1,
+            "isWithdrawal": 1,
+            "depoMinLimit": 15,
+            "depoMaxLimit": 100000,
+            "WithMaxLimit": 110000,
+            "WithMinLimit": 5,
+            "isActive": 1
+        },
+        {
+            "tpartID": 2,
+            "tpartName": "Skrill ",
+            "tpartImage": "3.png",
+            "TradePatnerName": null,
+            "isDeposit": 1,
+            "isWithdrawal": 0,
+            "depoMinLimit": 50,
+            "depoMaxLimit": 10000,
+            "WithMaxLimit": 50,
+            "WithMinLimit": 0,
+            "isActive": 1
+        },
+        {
+            "tpartID": 3,
+            "tpartName": "Deriv",
+            "tpartImage": "5.png",
+            "TradePatnerName": null,
+            "isDeposit": 1,
+            "isWithdrawal": 1,
+            "depoMinLimit": 10,
+            "depoMaxLimit": 10000,
+            "WithMaxLimit": 5000,
+            "WithMinLimit": 10,
+            "isActive": 1
+        },
+        {
+            "tpartID": 4,
+            "tpartName": "Perfect Money",
+            "tpartImage": "4.png",
+            "TradePatnerName": null,
+            "isDeposit": 1,
+            "isWithdrawal": 1,
+            "depoMinLimit": 1,
+            "depoMaxLimit": 25000,
+            "WithMaxLimit": 1000,
+            "WithMinLimit": 10,
+            "isActive": 0
+        },
+        {
+            "tpartID": 5,
+            "tpartName": "USDT",
+            "tpartImage": "1.png",
+            "TradePatnerName": "Binance ID 1010733054 ",
+            "isDeposit": 1,
+            "isWithdrawal": 1,
+            "depoMinLimit": 10,
+            "depoMaxLimit": 25000,
+            "WithMaxLimit": 10000,
+            "WithMinLimit": 10,
+            "isActive": 1
+        }
+    ],
+    "comapnyBank": [
+        {
+            "comBank": 1000,
+            "comBankName": "Sampath Bank",
+            "combankBranch": "Horana ",
+            "comBankAccountNo": "105752329397",
+            "dailyLimit": 1000000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "W. A. Ayodaya Viraji Wijesekara",
+            "BankColor": "info"
+        },
+        {
+            "comBank": 1001,
+            "comBankName": "Commercial Bank",
+            "combankBranch": "Horana ",
+            "comBankAccountNo": "8012950740",
+            "dailyLimit": 2500000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "W. A. Ayodaya Viraji Wijesekara",
+            "BankColor": "blue"
+        },
+        {
+            "comBank": 1002,
+            "comBankName": "Peoples Bank",
+            "combankBranch": "Horana",
+            "comBankAccountNo": "041200417348594",
+            "dailyLimit": 1500000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "Ayodaya Viraji",
+            "BankColor": "red"
+        },
+        {
+            "comBank": 1003,
+            "comBankName": "Seylan Bank",
+            "combankBranch": "Head Office",
+            "comBankAccountNo": "139013519606001",
+            "dailyLimit": 10000000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "BGL CAPITAL CORPORATION PVT LTD",
+            "BankColor": "warning"
+        },
+        {
+            "comBank": 1004,
+            "comBankName": "seylan bank",
+            "combankBranch": "head office bambalapitiya",
+            "comBankAccountNo": "139013519606001",
+            "dailyLimit": 1500000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "B G L CAPITAL CORPORATION PVT",
+            "BankColor": null
+        },
+        {
+            "comBank": 1005,
+            "comBankName": "seylan bank",
+            "combankBranch": " Bambalapitiya",
+            "comBankAccountNo": "139013519606001",
+            "dailyLimit": 50000000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "B G L CAPITAL CORPORATION PVT",
+            "BankColor": "green"
+        },
+        {
+            "comBank": 1006,
+            "comBankName": "Sampath Bank",
+            "combankBranch": "Wellawaya",
+            "comBankAccountNo": "011350007646",
+            "dailyLimit": 2000000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "B.G.L. Sandeepa",
+            "BankColor": "orange"
+        },
+        {
+            "comBank": 1007,
+            "comBankName": "Sampath Bank",
+            "combankBranch": "Wellawaya",
+            "comBankAccountNo": "011350007646",
+            "dailyLimit": 4000000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "B.G.L. Sandeepa",
+            "BankColor": "orange"
+        },
+        {
+            "comBank": 1008,
+            "comBankName": "Sampath Bank",
+            "combankBranch": "Wellawaya",
+            "comBankAccountNo": "011350007646",
+            "dailyLimit": 4000000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "B.G.L. Sandeepa",
+            "BankColor": "orange"
+        },
+        {
+            "comBank": 1009,
+            "comBankName": "seylan bank",
+            "combankBranch": " bambalapitiya",
+            "comBankAccountNo": "139013519606001",
+            "dailyLimit": 5000000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "B G L CAPITAL CORPORATION PVT",
+            "BankColor": "red"
+        },
+        {
+            "comBank": 1010,
+            "comBankName": " DFCC Bank",
+            "combankBranch": "Horana - 034",
+            "comBankAccountNo": "101001169824",
+            "dailyLimit": 4000000,
+            "isActive": 1,
+            "comapnyID": 1,
+            "AccountName": "W A A V Wijesekara",
+            "BankColor": "red"
+        },
+        {
+            "comBank": 1011,
+            "comBankName": "Seylan bank ",
+            "combankBranch": "Bambalapitiya",
+            "comBankAccountNo": "139013519606001",
+            "dailyLimit": 4000000,
+            "isActive": 0,
+            "comapnyID": 1,
+            "AccountName": "B G L CAPITAL CORPORATION PVT",
+            "BankColor": "orange"
+        },
+        {
+            "comBank": 1012,
+            "comBankName": "Seylan bank ",
+            "combankBranch": "Bambalapitiya",
+            "comBankAccountNo": "139013519606001",
+            "dailyLimit": 4000000,
+            "isActive": 1,
+            "comapnyID": 1,
+            "AccountName": "B G L CAPITAL CORPORATION PVT",
+            "BankColor": "orange"
+        }
+    ],
+    "CurrancyList": [
+        {
+            "CurrencyID": 10,
+            "CurrencyName": "LKR",
+            "PaymentMethID": 100,
+            "isActive": 1
+        },
+        {
+            "CurrencyID": 11,
+            "CurrencyName": "$",
+            "PaymentMethID": 101,
+            "isActive": 1
+        }
+    ],
+    "PaymentMethodlist": [
+        {
+            "paymentmothodID": 100,
+            "PaymentMethodName": "Bank Transfer",
+            "ExchangeType": 1,
+            "BGLPartnerCode": "Bank Transfer",
+            "isActive": 1
+        },
+        {
+            "paymentmothodID": 101,
+            "PaymentMethodName": "USDT",
+            "ExchangeType": 1,
+            "BGLPartnerCode": "Binance ID 573797495 \/ Wallet Address - TNSSVZLCQCnhC3rxFKb6XDwTcXJxA5aTmz",
+            "isActive": 1
+        },
+        {
+            "paymentmothodID": 102,
+            "PaymentMethodName": "Perfect Money",
+            "ExchangeType": 1,
+            "BGLPartnerCode": "ID - U37395230",
+            "isActive": 1
+        },
+        {
+            "paymentmothodID": 103,
+            "PaymentMethodName": "Deriv",
+            "ExchangeType": 1,
+            "BGLPartnerCode": " ",
+            "isActive": 1
+        },
+        {
+            "paymentmothodID": 108,
+            "PaymentMethodName": "Skirll",
+            "ExchangeType": 1,
+            "BGLPartnerCode": " ",
+            "isActive": 1
+        }
+    ],
+    "StarWithdrawalExchange": [
+        {
+            "starwithexchangeID": 1,
+            "starExchangeAmount": 5000,
+            "withdrawalAmountDoller": 20
+        },
+        {
+            "starwithexchangeID": 2,
+            "starExchangeAmount": 10000,
+            "withdrawalAmountDoller": 40
+        }
+    ],
+    "StarCalculater": [
+        {
+            "starID": 1,
+            "PerDollerBonus": 1.5,
+            "PaymentMothod": 1
+        },
+        {
+            "starID": 2,
+            "PerDollerBonus": 0.25,
+            "PaymentMothod": 2
+        }
+    ],
+    "Comapny": [
+        {
+            "ComapnyID": 1,
+            "comapnyName": "BGL Capital",
+            "MobileNumber": "071",
+            "EmailNumber": "bglcapital@gmail.com",
+            "image1": null,
+            "image2": null
+        }
+    ],
+    "exchangeRate": [
+        {
+            "exchange_rate_id": 3288,
+            "typeofExchange": 2,
+            "tradingplatformID": 3,
+            "PaymentMethod": 100,
+            "CurrancyID": 10,
+            "rate": 330,
+            "validDate": "2026-09-21",
+            "validTime": "15:13:30.2539669",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3287,
+            "typeofExchange": 1,
+            "tradingplatformID": 3,
+            "PaymentMethod": 100,
+            "CurrancyID": 10,
+            "rate": 345,
+            "validDate": "2026-09-21",
+            "validTime": "15:13:17.4811376",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3286,
+            "typeofExchange": 2,
+            "tradingplatformID": 1,
+            "PaymentMethod": 100,
+            "CurrancyID": 10,
+            "rate": 330,
+            "validDate": "2026-09-21",
+            "validTime": "15:12:46.1230161",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3285,
+            "typeofExchange": 1,
+            "tradingplatformID": 1,
+            "PaymentMethod": 100,
+            "CurrancyID": 10,
+            "rate": 345,
+            "validDate": "2026-09-21",
+            "validTime": "15:12:37.5642502",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3284,
+            "typeofExchange": 2,
+            "tradingplatformID": 5,
+            "PaymentMethod": 100,
+            "CurrancyID": 10,
+            "rate": 330,
+            "validDate": "2026-09-20",
+            "validTime": "17:46:38.1100487",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3283,
+            "typeofExchange": 1,
+            "tradingplatformID": 5,
+            "PaymentMethod": 100,
+            "CurrancyID": 10,
+            "rate": 345,
+            "validDate": "2026-09-20",
+            "validTime": "17:46:31.1428106",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3282,
+            "typeofExchange": 2,
+            "tradingplatformID": 3,
+            "PaymentMethod": 101,
+            "CurrancyID": 11,
+            "rate": 330,
+            "validDate": "2026-09-20",
+            "validTime": "17:46:03.3671117",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3281,
+            "typeofExchange": 1,
+            "tradingplatformID": 3,
+            "PaymentMethod": 101,
+            "CurrancyID": 11,
+            "rate": 345,
+            "validDate": "2026-09-20",
+            "validTime": "17:45:55.4222088",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3280,
+            "typeofExchange": 2,
+            "tradingplatformID": 1,
+            "PaymentMethod": 101,
+            "CurrancyID": 11,
+            "rate": 330,
+            "validDate": "2026-09-20",
+            "validTime": "17:45:35.8305893",
+            "isActive": 1,
+            "Limitation": null
+        },
+        {
+            "exchange_rate_id": 3279,
+            "typeofExchange": 1,
+            "tradingplatformID": 1,
+            "PaymentMethod": 101,
+            "CurrancyID": 11,
+            "rate": 345,
+            "validDate": "2026-09-20",
+            "validTime": "17:45:27.5775985",
+            "isActive": 1,
+            "Limitation": null
+        }
+    ]
+}

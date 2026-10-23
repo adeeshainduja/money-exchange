@@ -1,0 +1,429 @@
+{
+    "frontend": [
+        {
+            "page": "Dashboard",
+            "path": "/dashboard",
+            "http_code": 302,
+            "duration_ms": 1354.11,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Overview": false,
+                "Total Deposited": false,
+                "Total Withdrawn": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Deposit",
+            "path": "/deposit",
+            "http_code": 302,
+            "duration_ms": 4.03,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Deposit Funds": false,
+                "Select Platform": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Withdrawal",
+            "path": "/withdraw",
+            "http_code": 302,
+            "duration_ms": 3.01,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Withdraw Funds": false,
+                "Select Platform": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "My Orders",
+            "path": "/orders",
+            "http_code": 302,
+            "duration_ms": 5.71,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "78914": false,
+                "78915": false,
+                "62410": false,
+                "62411": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Star Rewards",
+            "path": "/rewards",
+            "http_code": 302,
+            "duration_ms": 3.22,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Star Rewards": false,
+                "Star Balance": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Affiliate",
+            "path": "/affiliate",
+            "http_code": 302,
+            "duration_ms": 2.31,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Affiliate": false,
+                "downline": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Bank Accounts",
+            "path": "/banks",
+            "http_code": 302,
+            "duration_ms": 2.66,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Bank Accounts": false,
+                "QA Synthetic Commercial Bank": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Trading Platforms",
+            "path": "/platforms",
+            "http_code": 302,
+            "duration_ms": 3.07,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Trading Platforms": false,
+                "XM Trade": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Group Chat",
+            "path": "/chat",
+            "http_code": 302,
+            "duration_ms": 6.8,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Group Chat": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Profile",
+            "path": "/profile",
+            "http_code": 302,
+            "duration_ms": 4.25,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "Profile": false,
+                "Dilan": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        },
+        {
+            "page": "Login (Guest)",
+            "path": "/login",
+            "http_code": 200,
+            "duration_ms": 11.86,
+            "css_linked": true,
+            "js_linked": true,
+            "expected_strings": {
+                "Sign in": true,
+                "Welcome back": true
+            },
+            "status": "PASS",
+            "html_len": 2200
+        },
+        {
+            "page": "Registration (Guest)",
+            "path": "/register",
+            "http_code": 200,
+            "duration_ms": 4.62,
+            "css_linked": true,
+            "js_linked": true,
+            "expected_strings": {
+                "Create account": true,
+                "First name": true
+            },
+            "status": "PASS",
+            "html_len": 2725
+        },
+        {
+            "page": "KYC Form",
+            "path": "/kyc",
+            "http_code": 302,
+            "duration_ms": 2.97,
+            "css_linked": false,
+            "js_linked": false,
+            "expected_strings": {
+                "KYC": false
+            },
+            "status": "CHECK",
+            "html_len": 0
+        }
+    ],
+    "backend": [
+        {
+            "name": "Health Check",
+            "method": "GET",
+            "path": "/health",
+            "http_code": 200,
+            "duration_ms": 2.79,
+            "success": true,
+            "data_keys": [
+                "status",
+                "time"
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":{\"status\":\"ok\",\"time\":\"2026-10-23T11:28:55+05:30\"}}"
+        },
+        {
+            "name": "Customer Me",
+            "method": "GET",
+            "path": "/api/v1/customers/me",
+            "http_code": 200,
+            "duration_ms": 1877,
+            "success": true,
+            "data_keys": [
+                "customerId",
+                "firstName",
+                "lastName",
+                "mobileNumber",
+                "email",
+                "addressNo",
+                "street",
+                "cityTown",
+                "registrationStage",
+                "customerPosition",
+                "isAffiliate"
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":{\"customerId\":1,\"firstName\":\"Dilan\",\"lastName\":\"Jayasekara\",\"mobileNumber\":719826265,\"email\":\"dilan@gmail.com\",\"addressNo\":\"maharagama\",\"street\":\"henegerara\",\"cityTown\":\"maharagama\",\"registrationStage\":4,\"customerPosition\":2,\"isAffiliate\":true}}"
+        },
+        {
+            "name": "Dashboard Summary",
+            "method": "GET",
+            "path": "/api/v1/dashboard",
+            "http_code": 200,
+            "duration_ms": 3061.72,
+            "success": true,
+            "data_keys": [
+                "totalDeposited",
+                "totalWithdrawn",
+                "newsImages"
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":{\"totalDeposited\":120880200.0,\"totalWithdrawn\":54075.0,\"newsImages\":{\"xmNews\":\"https://www.bglcapitaltrading.com/Image/2.jpg?v=1792735137\",\"update\":\"https://www.bglcapitaltrading.com/Image/3.jpg?v=1792735137\"}}}"
+        },
+        {
+            "name": "Today Orders",
+            "method": "GET",
+            "path": "/api/v1/orders/ongoing",
+            "http_code": 200,
+            "duration_ms": 2384.15,
+            "success": true,
+            "data_keys": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":[{\"orderId\":62411,\"orderType\":\"Withdrawal\",\"orderTypeId\":2,\"orderDate\":\"2026-10-23\",\"orderTime\":\"11:20:00\",\"tradingPlatform\":\"XM Trade\",\"platformAccount\":\"QA-XM-WITH-02\",\"sendAmount\":120.0,\"receivedAmount\":39600.0,\"paymentMethod\":\"HNB Bank[102012015251121]\",\"status\":\"BGL agent"
+        },
+        {
+            "name": "Order History",
+            "method": "GET",
+            "path": "/api/v1/orders?page=1&pageSize=20",
+            "http_code": 200,
+            "duration_ms": 2748.92,
+            "success": true,
+            "data_keys": [
+                "items",
+                "page",
+                "pageSize",
+                "total"
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":{\"items\":[{\"orderId\":62411,\"orderType\":\"Withdrawal\",\"orderTypeId\":2,\"orderDate\":\"2026-10-23\",\"orderTime\":\"11:20:00\",\"tradingPlatform\":\"XM Trade\",\"platformAccount\":\"QA-XM-WITH-02\",\"sendAmount\":120.0,\"receivedAmount\":39600.0,\"paymentMethod\":\"HNB Bank[102012015251121]\",\"status\":\""
+        },
+        {
+            "name": "Rewards Summary",
+            "method": "GET",
+            "path": "/api/v1/rewards/summary",
+            "http_code": 200,
+            "duration_ms": 2466.97,
+            "success": true,
+            "data_keys": [
+                "depositRewards",
+                "withdrawalRewards",
+                "alreadyRedeemed",
+                "balance",
+                "redeemableAmount",
+                "bonusBalance",
+                "bonusRedeemableAmount"
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":{\"depositRewards\":102899.43,\"withdrawalRewards\":3.75,\"alreadyRedeemed\":15000.0,\"balance\":87903.18,\"redeemableAmount\":10000,\"bonusBalance\":0,\"bonusRedeemableAmount\":0}}"
+        },
+        {
+            "name": "Rewards History",
+            "method": "GET",
+            "path": "/api/v1/rewards/withdrawals",
+            "http_code": 200,
+            "duration_ms": 1210.48,
+            "success": true,
+            "data_keys": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":[{\"id\":9211,\"date\":\"2026-10-22\",\"time\":\"12:00:00\",\"amount\":0.0,\"amountUSD\":20.0,\"amountLKR\":6600.0,\"paidTo\":\"Bank Account\",\"status\":\"Rejected\"},{\"id\":9209,\"date\":\"2026-10-22\",\"time\":\"21:09:51\",\"amount\":5000.0,\"amountUSD\":20.0,\"amountLKR\":6600.0,\"paidTo\":\"Bank Account\",\"status\""
+        },
+        {
+            "name": "Bank Accounts",
+            "method": "GET",
+            "path": "/api/v1/customers/me/bank-accounts",
+            "http_code": 200,
+            "duration_ms": 1502.56,
+            "success": true,
+            "data_keys": [
+                0,
+                1,
+                2,
+                3,
+                4
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":[{\"bankAccountId\":23948,\"accountHolderName\":\"shehan\",\"bankName\":\"NDB Bank\",\"branchName\":\"Maharagama\",\"accountNumber\":\"20120011000\"},{\"bankAccountId\":23947,\"accountHolderName\":\"Dilan Jayasekara (QA Test)\",\"bankName\":\"QA Synthetic Commercial Bank\",\"branchName\":\"Colombo QA Branch"
+        },
+        {
+            "name": "Trading Platforms",
+            "method": "GET",
+            "path": "/api/v1/trading-platforms",
+            "http_code": 200,
+            "duration_ms": 1196.77,
+            "success": true,
+            "data_keys": [
+                0,
+                1,
+                2,
+                3
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":[{\"platformId\":1,\"name\":\"XM Trade\",\"image\":\"2.png\",\"tradePartnerName\":\"XM ID - 62761600\",\"isDeposit\":true,\"isWithdrawal\":true,\"deposit\":{\"min\":15,\"max\":100000},\"withdrawal\":{\"min\":5,\"max\":110000},\"myAccount\":\"1011\"},{\"platformId\":2,\"name\":\"Skrill \",\"image\":\"3.png\",\"tradePartne"
+        },
+        {
+            "name": "Exchange Currencies",
+            "method": "GET",
+            "path": "/api/v1/exchange/currencies",
+            "http_code": 400,
+            "duration_ms": 609.1,
+            "success": false,
+            "data_keys": null,
+            "error": {
+                "code": "VALIDATION_FAILED",
+                "message": "Validation failed",
+                "fields": {
+                    "platformId": "This field is required",
+                    "type": "This field is required",
+                    "paymentMethodId": "This field is required"
+                }
+            },
+            "status": "FAIL",
+            "raw_res": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"Validation failed\",\"fields\":{\"platformId\":\"This field is required\",\"type\":\"This field is required\",\"paymentMethodId\":\"This field is required\"}}}"
+        },
+        {
+            "name": "Exchange Payment Methods",
+            "method": "GET",
+            "path": "/api/v1/exchange/payment-methods",
+            "http_code": 400,
+            "duration_ms": 607.9,
+            "success": false,
+            "data_keys": null,
+            "error": {
+                "code": "VALIDATION_FAILED",
+                "message": "Validation failed",
+                "fields": {
+                    "platformId": "This field is required",
+                    "type": "This field is required"
+                }
+            },
+            "status": "FAIL",
+            "raw_res": "{\"success\":false,\"error\":{\"code\":\"VALIDATION_FAILED\",\"message\":\"Validation failed\",\"fields\":{\"platformId\":\"This field is required\",\"type\":\"This field is required\"}}}"
+        },
+        {
+            "name": "Affiliate Summary",
+            "method": "GET",
+            "path": "/api/v1/affiliate/dashboard",
+            "http_code": 200,
+            "duration_ms": 6547.81,
+            "success": true,
+            "data_keys": [
+                "linkClicks",
+                "totalReferred",
+                "rewardBalance",
+                "redeemableAmount",
+                "bonusBalance",
+                "rewardWithdrawals"
+            ],
+            "error": null,
+            "status": "PASS",
+            "raw_res": "{\"success\":true,\"data\":{\"linkClicks\":28,\"totalReferred\":3,\"rewardBalance\":27187.5,\"redeemableAmount\":10000,\"bonusBalance\":0,\"rewardWithdrawals\":[{\"id\":9210,\"date\":\"2026-10-22\",\"time\":\"21:10:45\",\"amount\":5000.0,\"amountUSD\":20.0,\"amountLKR\":6600.0,\"paidTo\":\"Bank Account\",\"status\":\"Pending\"},{\"id\":2631"
+        },
+        {
+            "name": "Group Chat Messages",
+            "method": "GET",
+            "path": "/api/v1/chat/messages",
+            "http_code": 500,
+            "duration_ms": 2092.45,
+            "success": false,
+            "data_keys": null,
+            "error": {
+                "code": "INTERNAL_ERROR",
+                "message": "Unexpected server error",
+                "errorId": "47ac818d",
+                "debug": "SQLSTATE[42S02]: [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid object name 'GroupChatMessagelist'."
+            },
+            "status": "FAIL",
+            "raw_res": "{\"success\":false,\"error\":{\"code\":\"INTERNAL_ERROR\",\"message\":\"Unexpected server error\",\"errorId\":\"47ac818d\",\"debug\":\"SQLSTATE[42S02]: [Microsoft][ODBC Driver 18 for SQL Server][SQL Server]Invalid object name 'GroupChatMessagelist'.\"}}"
+        }
+    ]
+}

@@ -1,0 +1,191 @@
+{
+    "Dashboard": {
+        "url": "/dashboard",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 7307.67,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Recent orders": true,
+            "Total Deposited": false,
+            "Overview": false
+        },
+        "status": "PASS_WITH_WARNING",
+        "html_length": 13504
+    },
+    "Deposit": {
+        "url": "/deposit",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 3268.12,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Deposit Funds": false,
+            "Select Platform": false,
+            "XM Trade": true
+        },
+        "status": "PASS_WITH_WARNING",
+        "html_length": 10810
+    },
+    "Withdrawal": {
+        "url": "/withdraw",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 4526.34,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Withdraw Funds": false,
+            "Select Platform": false,
+            "XM Trade": true
+        },
+        "status": "PASS_WITH_WARNING",
+        "html_length": 10089
+    },
+    "My Orders": {
+        "url": "/orders",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 5565.07,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "78914": true,
+            "78915": true,
+            "62410": true,
+            "62411": true
+        },
+        "status": "PASS",
+        "html_length": 16428
+    },
+    "Star Rewards": {
+        "url": "/rewards",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 5082.12,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Star Rewards": false,
+            "Star Balance": false,
+            "87,903.18": true
+        },
+        "status": "PASS_WITH_WARNING",
+        "html_length": 9055
+    },
+    "Affiliate": {
+        "url": "/affiliate",
+        "http_code": 302,
+        "redirect": "http://127.0.0.1:8080/affiliate/dashboard",
+        "duration_ms": 1945.75,
+        "css_linked": false,
+        "js_linked": false,
+        "checks": {
+            "Affiliate": false,
+            "downline": false,
+            "Invite": false
+        },
+        "status": "CHECK",
+        "html_length": 0
+    },
+    "Bank Accounts": {
+        "url": "/banks",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 1183.26,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Bank Accounts": false,
+            "QA Synthetic Commercial Bank": true
+        },
+        "status": "PASS_WITH_WARNING",
+        "html_length": 8915
+    },
+    "Trading Platforms": {
+        "url": "/platforms",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 1181.4,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Trading Platforms": false,
+            "XM Trade": true
+        },
+        "status": "PASS_WITH_WARNING",
+        "html_length": 8101
+    },
+    "Group Chat": {
+        "url": "/chat",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 3.74,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Group Chat": false,
+            "Send": true
+        },
+        "status": "PASS_WITH_WARNING",
+        "html_length": 4934
+    },
+    "Profile": {
+        "url": "/profile",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 1931.19,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Profile": true,
+            "Dilan": true
+        },
+        "status": "PASS",
+        "html_length": 5087
+    },
+    "Login": {
+        "url": "/login",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 33.36,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Sign in": true,
+            "Welcome back": true
+        },
+        "status": "PASS",
+        "html_length": 2200
+    },
+    "Registration": {
+        "url": "/register",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 3.44,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "Create account": true,
+            "First name": true
+        },
+        "status": "PASS",
+        "html_length": 2725
+    },
+    "KYC Form": {
+        "url": "/kyc",
+        "http_code": 200,
+        "redirect": false,
+        "duration_ms": 1747.97,
+        "css_linked": true,
+        "js_linked": true,
+        "checks": {
+            "KYC": false,
+            "Personal Information": false
+        },
+        "status": "PASS_WITH_WARNING",
+        "html_length": 3172
+    }
+}
